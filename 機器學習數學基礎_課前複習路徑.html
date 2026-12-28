@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>機器學習數學基礎｜課前複習路徑</title>
+  <style>
+    :root{color-scheme:light;--ink:#182a38;--muted:#536575;--line:#d9e3e7;--paper:#f5f8f8;--card:#fff;--teal:#087f78;--soft:#e7f5f2;--accent:#f97316;--accent-ink:#a84200;--accent-soft:#fff0df}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif}
+    header{background:linear-gradient(135deg,#123d47,#126c71);color:#fff;padding:64px max(24px,calc((100vw - 1020px)/2)) 58px}header p{max-width:760px;margin:12px 0 0;color:#dbeeed}h1{font-size:clamp(2rem,4.2vw,3.3rem);line-height:1.2;margin:10px 0}h2{font-size:1.55rem;line-height:1.35;margin:0 0 18px}h3{font-size:1.1rem;margin:0 0 8px}p{margin:8px 0 14px}.eyebrow{letter-spacing:.14em;font-weight:700;font-size:.8rem;text-transform:uppercase;color:#91e4d8}
+    main{max-width:1068px;margin:auto;padding:34px 24px 80px}section{margin:0 0 36px}.lead{font-size:1.1rem;max-width:860px}.note{background:var(--soft);border-left:4px solid var(--teal);padding:16px 20px;border-radius:0 10px 10px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 4px 16px #193e4810}.card p:last-child,.card ul:last-child{margin-bottom:0}.small{font-size:.9rem;color:var(--muted)}.tag{display:inline-block;background:var(--soft);color:#075d59;border-radius:999px;padding:2px 10px;font-weight:700;font-size:.8rem;margin-bottom:10px}ul{padding-left:1.3em;margin:8px 0 14px}li{margin:4px 0}.weeks{display:grid;gap:12px}.week{display:grid;grid-template-columns:92px 1fr;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}.num{background:#e6f2f0;color:#075f5b;font-weight:800;padding:20px 14px;text-align:center}.week .body{padding:18px 22px}.week h3{margin-bottom:5px}.check{color:#365761}.formula{background:#f0f5f6;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;overflow:auto}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;background:#fff;min-width:680px}th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}th{background:#e9f2f1}tr:last-child td{border-bottom:0}footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:.88rem}a{color:#086e6a}strong{color:var(--accent-ink);background:linear-gradient(transparent 57%,var(--accent-soft) 57%)}.check strong{color:var(--accent-ink);background:none;border-left:3px solid var(--accent);padding-left:6px}@media(max-width:690px){header{padding:42px 24px}.grid{grid-template-columns:1fr}.week{grid-template-columns:1fr}.num{text-align:left;padding:8px 20px}.week .body{padding:16px 20px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">課前自主學習 · 數學主線</div>
+    <h1>機器學習需要的數學，從熟悉到能用</h1>
+    <p>依國立中興大學 114 學年度第 2 學期「機器學習」課綱安排。以高中程度、真實案例與大量圖解複習數學，再連到課堂中的機器學習觀念。</p>
+  </header>
+  <main>
+    <section>
+      <h2>這份路徑的起點與範圍</h2>
+      <p class="lead">你曾學過矩陣、微分、機率統計，但需要複習。每章從高中程度出發，先用實際案例與圖片建立直覺，再用小數字練習，最後說明機器學習如何使用這項數學。<strong>主角是數學觀念；課綱只用來決定哪些數學要先學、要學多深。</strong></p>
+      <div class="note">建議節奏：<strong>8 週、每週 4–5 小時</strong>。若開學時間較近，可先完成第 1–5 週；第 6–8 週可在學期中接續。這是建議進度，不是課程要求。</div>
+    </section>
+
+    <section>
+      <h2>先掌握四條數學主線</h2>
+      <div class="grid">
+        <div class="card"><span class="tag">01 表示資料</span><h3>代數與線性代數</h3><p>用函數、向量和矩陣描述資料、參數與預測。先熟悉維度、內積及線性組合，再碰矩陣分解。</p></div>
+        <div class="card"><span class="tag">02 改善模型</span><h3>微積分與最佳化</h3><p>用導數與梯度描述「參數改一點，誤差如何變」。由一元導數走到偏導數、鏈鎖律與梯度下降。</p></div>
+        <div class="card"><span class="tag">03 理解不確定性</span><h3>機率與統計</h3><p>用條件機率、期望、變異數、抽樣與估計理解預測、資料波動、訓練與測試的差異。</p></div>
+        <div class="card"><span class="tag">04 理解能否泛化</span><h3>集合、邏輯與數學論證</h3><p>讀懂「對所有／存在」、「假設集合」、「上界」等符號，為 PAC 學習、均勻收斂與穩定性建立閱讀能力。</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>每章教材的固定結構</h2>
+      <div class="grid">
+        <div class="card"><span class="tag">01 情境</span><h3>真實案例與問題</h3><p>從用電預測、設備檢測、日常分類等具體情境開始。先釐清資料是什麼、想回答什麼問題。</p></div>
+        <div class="card"><span class="tag">02 圖解</span><h3>先看圖，再看式子</h3><p>每個核心概念配示意圖，例如座標圖、向量箭頭、機率樹、資料表與參數更新過程。圖旁直接標註要觀察的重點。</p></div>
+        <div class="card"><span class="tag">03 數學</span><h3>小數字手算</h3><p>使用高中程度可跟算的例子；公式逐一說明符號、單位與運算順序，再由具體數字過渡到一般表示式。</p></div>
+        <div class="card"><span class="tag">04 應用</span><h3>章末連到機器學習</h3><p>展示本章數學在一個模型中的確切位置與用途，避免同時引入過多新演算法。</p></div>
+        <div class="card"><span class="tag">05 檢核</span><h3>練習與逐步解答</h3><p>每章安排基礎計算、案例應用、觀念判斷三類題目。題目與解答分開呈現，並提供「可以進入下一章」的判準。</p></div>
+        <div class="card"><span class="tag">06 回顧</span><h3>疑問與錯誤紀錄</h3><p>將學習過程中實際出現的提問與錯誤答案，記入該章的複習紀錄，方便日後回頭檢視。</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>8 週循序複習</h2>
+      <div class="weeks">
+        <div class="week"><div class="num">第 1 週</div><div class="body"><h3>函數、代數與數學記號</h3><p>複習函數與圖形、指數與對數、絕對值、求和符號、集合與區間；認識資料量 n、特徵數 d、參數 w 的意義。</p><p class="check"><strong>驗證：</strong>能將「每筆資料的誤差加總再取平均」寫成求和式，並說明式中每個符號。</p></div></div>
+        <div class="week"><div class="num">第 2 週</div><div class="body"><h3>向量與矩陣：資料如何表示</h3><p>向量、矩陣、維度、轉置、內積、矩陣乘法、長度與距離。用 3 筆資料、2 個特徵的例子練習 Xw 的形狀。</p><div class="formula">X: 3×2，w: 2×1 → Xw: 3×1</div><p class="check"><strong>驗證：</strong>能判斷乘法是否可行，手算一次內積，說明每個輸出對應哪一筆資料。</p></div></div>
+        <div class="week"><div class="num">第 3 週</div><div class="body"><h3>導數與偏導數：變化率</h3><p>從斜率、導數規則進入偏導數、鏈鎖律與梯度；用簡單的平方誤差練習，不急著背複雜公式。</p><div class="formula">L(w) = (w − 3)²；dL/dw = 2(w − 3)</div><p class="check"><strong>驗證：</strong>能說出 w=1 時導數的正負與意義，並手算一個兩參數函數的梯度。</p></div></div>
+        <div class="week"><div class="num">第 4 週</div><div class="body"><h3>最佳化：如何找較小的誤差</h3><p>局部與全域極值、學習率、梯度下降、隨機梯度下降；補上凸函數、凸集合及 L1/L2 正則化的幾何直覺。</p><div class="formula">新參數 = 舊參數 − 學習率 × 梯度</div><p class="check"><strong>驗證：</strong>能手算兩步梯度下降，解釋學習率過大可能出現什麼現象；能辨認基本凸函數圖形。</p></div></div>
+        <div class="week"><div class="num">第 5 週</div><div class="body"><h3>機率基礎：事件與條件</h3><p>事件、條件機率、獨立性、貝氏公式、離散與連續分布、期望值與變異數。區分「模型輸出分數」與「經校準的機率」。</p><p class="check"><strong>驗證：</strong>能用 2×2 表格計算條件機率，說明基準率如何影響陽性結果的解讀。</p></div></div>
+        <div class="week"><div class="num">第 6 週</div><div class="body"><h3>統計與泛化：樣本能代表整體嗎</h3><p>母體與樣本、樣本平均與變異、抽樣誤差、訓練／驗證／測試資料、偏差與變異、信賴區間的直覺；初步認識經驗風險與期望風險。</p><p class="check"><strong>驗證：</strong>能解釋為何訓練資料表現好，仍不能保證新資料表現好。</p></div></div>
+        <div class="week"><div class="num">第 7 週</div><div class="body"><h3>進階線性代數：投影與降維</h3><p>正交、投影、特徵值與特徵向量、共變異數矩陣；以 PCA 的方向與資訊保留作為理解目標。矩陣分解先求概念，不要求完整證明。</p><p class="check"><strong>驗證：</strong>能畫出向量投影，說明 PCA 為何選擇變異較大的方向。</p></div></div>
+        <div class="week"><div class="num">第 8 週</div><div class="body"><h3>數學論證與課堂公式閱讀</h3><p>全稱／存在量詞、必要與充分、反例、上界、極限、期望上的不等式；練習拆解 PAC 學習、均勻收斂、SVM 與 kernel 公式中的符號。目標是讀懂主張與假設，不以完整重做理論證明為課前門檻。</p><p class="check"><strong>驗證：</strong>看到一條定理，能指出假設、結論，以及它談的是訓練資料還是未見資料。</p></div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>各章案例、圖示與章末檢核</h2>
+      <div class="table-wrap"><table><thead><tr><th>章節數學主題</th><th>實際案例與圖示</th><th>章末機器學習連結</th><th>代表性練習</th></tr></thead><tbody>
+        <tr><td>1. 函數、代數與記號</td><td>每日氣溫與用電量；散點圖、預測線、誤差線段</td><td>預測函數與平均損失</td><td>依表格手算三天的平均誤差，說明求和符號</td></tr>
+        <tr><td>2. 向量與矩陣</td><td>氣溫、假日、用電的資料表；表格轉矩陣、向量箭頭、維度圖</td><td>特徵、權重與批次預測</td><td>判斷矩陣維度，手算一筆資料的內積</td></tr>
+        <tr><td>3. 導數與偏導數</td><td>調整預測公式；曲線切線、斜率與等高線</td><td>損失函數對參數的敏感度</td><td>由導數正負判斷調整方向，手算簡單偏導數</td></tr>
+        <tr><td>4. 最佳化與凸性</td><td>調整預測誤差；山坡路徑、參數更新與凸函數圖</td><td>梯度下降、學習率與正則化</td><td>手算兩次參數更新，判斷學習率的影響</td></tr>
+        <tr><td>5. 機率</td><td>設備異常檢測；100 格人數圖、機率樹、2×2 表</td><td>分類預測與條件機率</td><td>根據人數表計算檢測陽性後的異常機率</td></tr>
+        <tr><td>6. 統計與泛化</td><td>用部分日期預測未來用電；抽樣圖、訓練與測試誤差圖</td><td>過擬合、偏差與變異、模型評估</td><td>比較兩組模型表現，判斷能否推及新資料</td></tr>
+        <tr><td>7. 投影與降維</td><td>多項相近量測指標；二維散點、投影線、主方向</td><td>PCA 的特徵簡化</td><td>從圖選擇投影方向，解釋保留資訊的理由</td></tr>
+        <tr><td>8. 數學論證與公式閱讀</td><td>拆解課堂定理；符號標註、假設到結論的流程圖</td><td>PAC、均勻收斂、SVM 公式的閱讀方法</td><td>標出一個主張的假設、結論與適用範圍</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section>
+      <h2>學習紀錄如何保存</h2>
+      <div class="card">
+        <p>每章 HTML 預留「我的疑問與錯誤紀錄」。你在對話中提出不清楚的概念，或回答練習題時出錯，我會依實際內容更新該章紀錄；沒有發生的問題不預填。</p>
+        <div class="table-wrap"><table><thead><tr><th>日期與題目</th><th>當時的提問或答案</th><th>卡住的觀念</th><th>修正說明</th><th>複習狀態</th></tr></thead><tbody><tr><td>實際互動後填寫</td><td>保留原意，必要時標明原文</td><td>指出具體概念</td><td>附小例子或對應圖</td><td>待複習／已理解／再練習</td></tr></tbody></table></div>
+        <p class="small">紀錄會寫入本機的章節 HTML 檔案，不依賴瀏覽器暫存；之後重新開啟檔案仍可回顧。若同一問題再次出現，會標註新的日期與進展。</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>教材檔案形式</h2>
+      <p>本檔為總綱。正式教材規劃為每章一份可獨立開啟的 HTML；圖片、示意圖、樣式與必要的互動均嵌入各自檔案。圖示優先採用清楚、可放大的 SVG，並兼顧電腦與手機閱讀。</p>
+      <p><a href="章節教材/01_函數與代數.html">開始閱讀：第 1 章〈函數、代數與數學記號〉</a></p>
+      <p><a href="章節教材/02_向量與矩陣.html">繼續閱讀：第 2 章〈向量與矩陣〉</a></p>
+      <p><a href="章節教材/03_導數與偏導數.html">繼續閱讀：第 3 章〈導數與偏導數〉</a></p>
+    </section>
+
+    <section>
+      <h2>與 1142 課綱的對應</h2>
+      <div class="table-wrap"><table><thead><tr><th>課綱內容</th><th>主要數學基礎</th><th>準備優先度</th></tr></thead><tbody>
+        <tr><td>第 2–5 週：感知器、Adaline、梯度下降、邏輯迴歸</td><td>向量與內積；導數、偏導數、梯度；函數與機率</td><td>開學前優先</td></tr>
+        <tr><td>第 4–9 週：PAC、均勻收斂、偏差與變異、凸最佳化、穩定性</td><td>機率與抽樣；期望；不等式、量詞與凸性</td><td>開學前建立直覺，學期中加深</td></tr>
+        <tr><td>第 9–11 週：SVM、kernel、L1、PCA</td><td>向量幾何、距離、投影；正則化；特徵值與共變異數</td><td>第二階段</td></tr>
+        <tr><td>第 13–15 週：LDA、Kernel PCA、交叉驗證、集成、分群</td><td>統計估計、距離、機率、線性代數與變異</td><td>隨課程深化</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section>
+      <h2>每週怎麼學</h2>
+      <div class="grid">
+        <div class="card"><h3>1. 先恢復直覺</h3><p>用圖形或 2–3 個數字的小例子理解概念；先能口頭解釋，再看一般公式。</p></div>
+        <div class="card"><h3>2. 再練基本運算</h3><p>手算 2–3 題，特別檢查維度、符號、導數方向與機率分母。</p></div>
+        <div class="card"><h3>3. 最後連回課綱</h3><p>選一個課堂公式，標出每個符號的數學角色，說明它要解決的問題。</p></div>
+        <div class="card"><h3>4. 用自己的話檢驗</h3><p>不用照背定義，試著向同學解釋「為何需要這個數學工具」。卡住的地方才回頭補。</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>開學前的最低達標線</h2>
+      <div class="card"><ul>
+        <li>能看懂資料矩陣、特徵向量、參數向量與預測結果的維度。</li>
+        <li>能對簡單損失函數求導，並手算一次梯度下降更新。</li>
+        <li>能區分條件機率、平均值、變異數、樣本與母體。</li>
+        <li>能解釋訓練誤差與未見資料誤差為何可能不同。</li>
+        <li>看到新公式時，能辨認它用到哪一條數學主線，知道先回頭查哪一週。</li>
+      </ul></div>
+    </section>
+    <footer>依使用者提供的「國立中興大學機器學習 1142 教學大綱」規劃；課綱列有 Python／TensorFlow 實作、理論與期末報告。本文件聚焦數學複習，進度與深度為課前建議。</footer>
+  </main>
+</body>
+</html>

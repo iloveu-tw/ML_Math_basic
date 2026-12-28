@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 1 章｜函數、代數與數學記號</title>
+  <style>
+    :root{color-scheme:light;--ink:#19313d;--muted:#536875;--paper:#f4f8f8;--card:#fff;--line:#d9e5e7;--teal:#087f78;--navy:#123d47;--soft:#e8f5f2;--orange:#f97316;--orange-ink:#a84200;--orange-soft:#fff0df}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif}a{color:#086d69}strong{color:var(--orange-ink);background:linear-gradient(transparent 58%,var(--orange-soft) 58%)}p{margin:8px 0 16px}h1,h2,h3{line-height:1.35}h1{font-size:clamp(2.1rem,4vw,3.4rem);margin:10px 0}h2{font-size:1.65rem;margin:0 0 16px}h3{font-size:1.16rem;margin:0 0 8px}.hero{background:linear-gradient(130deg,#123d47,#126c71);color:#fff;padding:52px max(24px,calc((100vw - 1080px)/2)) 54px}.hero p{color:#e1f1ef;max-width:780px}.eyebrow{color:#9fe7de;font-weight:800;letter-spacing:.14em;font-size:.8rem}.pill{display:inline-block;border:1px solid #93d2cb;border-radius:999px;padding:2px 12px;font-size:.8rem;margin-right:8px;color:#e4f4f1}.shell{max-width:1128px;margin:auto;padding:28px 24px 80px}.nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 28px}.nav a{background:#fff;border:1px solid var(--line);padding:6px 12px;border-radius:999px;text-decoration:none;font-size:.88rem}.section{margin:0 0 44px}.section>p:first-of-type{max-width:850px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 4px 16px #173d4710}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.mini{background:var(--soft);border-left:4px solid var(--teal);padding:15px 18px;border-radius:0 10px 10px 0}.orange{background:var(--orange-soft);border-left-color:var(--orange)}.label{font-size:.78rem;font-weight:800;letter-spacing:.1em;color:#0b7770;text-transform:uppercase}.formula{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:1.04rem;background:#eef4f5;border:1px solid var(--line);padding:12px 15px;border-radius:10px;overflow:auto;white-space:nowrap}.formula .hot{color:var(--orange-ink);font-weight:800}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;background:#fff;min-width:560px}th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line)}th{background:#eaf3f1}tr:last-child td{border-bottom:0}.figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}.figure svg{width:100%;height:auto;display:block}.figure figcaption{font-size:.9rem;color:var(--muted);padding:6px 8px}.step{display:flex;gap:14px;align-items:flex-start;margin:14px 0}.step b{flex:0 0 32px;width:32px;height:32px;display:grid;place-items:center;background:var(--orange-soft);border-radius:50%;color:var(--orange-ink)}.step p{margin:0}.q{background:#fff;border:1px solid var(--line);border-radius:13px;padding:18px 20px;margin:12px 0}.q h3{color:var(--navy)}.answer{margin-top:14px}.answer details{background:#fff;border:1px solid var(--line);border-radius:12px;margin:10px 0;padding:12px 16px}.answer summary{cursor:pointer;font-weight:800;color:#0a6d67}.answer p{margin:9px 0}.muted{color:var(--muted)}ul,ol{padding-left:1.4em}li{margin:4px 0}.record{min-height:100px}.footer{border-top:1px solid var(--line);padding:18px 0;color:var(--muted);font-size:.88rem}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@media(max-width:720px){.hero{padding:38px 24px}.grid{grid-template-columns:1fr}.card{padding:18px}.shell{padding:22px 16px 60px}}
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="eyebrow">機器學習數學基礎 · 第 1 章</div>
+    <h1>函數、代數與數學記號</h1>
+    <p>如果知道氣溫，能不能估計當天用電量？從這個小問題出發，學會讀懂函數、座標圖、誤差與求和符號。</p>
+    <span class="pill">起點：高中代數</span><span class="pill">建議：分兩次，每次約 60–90 分鐘</span>
+  </header>
+  <main class="shell">
+    <nav class="nav" aria-label="本章目錄">
+      <a href="../機器學習數學基礎_課前複習路徑.html">返回總綱</a><a href="#case">案例</a><a href="#function">函數與圖</a><a href="#error">誤差</a><a href="#sum">求和符號</a><a href="#extras">其他記號</a><a href="#ml">機器學習連結</a><a href="#practice">練習</a><a href="#record">學習紀錄</a>
+    </nav>
+
+    <section class="section" id="case">
+      <h2>1. 先看一個具體問題</h2>
+      <p>假設某棟建築的冷氣負載會隨氣溫上升。以下是<strong>為了教學而設計的三天示例資料</strong>，不是實際量測資料，也不足以證明氣溫就是用電變化的唯一原因。</p>
+      <div class="grid">
+        <div class="card"><h3>三天的紀錄</h3><div class="table-wrap"><table><thead><tr><th>日期</th><th>氣溫 x（°C）</th><th>用電 y（kWh）</th></tr></thead><tbody><tr><td>第 1 天</td><td>20</td><td>70</td></tr><tr><td>第 2 天</td><td>25</td><td>80</td></tr><tr><td>第 3 天</td><td>30</td><td>100</td></tr></tbody></table></div><p class="muted">x 是輸入；y 是希望估計的輸出。kWh 是用電量單位。</p></div>
+        <div class="card"><h3>我們想做的事</h3><div class="step"><b>1</b><p>給定氣溫，例如 27°C。</p></div><div class="step"><b>2</b><p>套用一條「輸入 → 輸出」的規則。</p></div><div class="step"><b>3</b><p>得到預估用電量，再與實際紀錄比較。</p></div><div class="mini orange"><strong>本章重點：</strong>先學會描述與檢查一條規則；「如何自動找出較好的規則」留待第 3、4 章。</div></div>
+      </div>
+    </section>
+
+    <section class="section" id="function">
+      <h2>2. 函數：把輸入對應到輸出</h2>
+      <p><strong>函數</strong>可以想成一台規則明確的機器：輸入一個允許的 x，就產生一個對應的輸出。先試一條簡單規則：</p>
+      <div class="formula">預測用電量 = f(x) = <span class="hot">2x + 30</span></div>
+      <div class="grid" style="margin-top:16px">
+        <div class="card"><h3>把數字代入</h3><p>氣溫 x = 20°C 時，f(20) = 2 × 20 + 30 = <strong>70 kWh</strong>。</p><p>氣溫 x = 25°C 時，f(25) = 2 × 25 + 30 = <strong>80 kWh</strong>。</p><p>氣溫 x = 30°C 時，f(30) = 2 × 30 + 30 = <strong>90 kWh</strong>。</p><p>這條規則只是示範，並非從三天資料嚴謹訓練出的模型。</p></div>
+        <figure class="figure"><svg viewBox="0 0 520 300" role="img" aria-labelledby="machine-title machine-desc"><title id="machine-title">函數機器示意圖</title><desc id="machine-desc">氣溫 25 度輸入函數 f(x)=2x+30，輸出預測用電量 80 kWh。</desc><defs><marker id="arr1" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto"><path d="M0 0L8 3L0 6" fill="none" stroke="#087f78" stroke-width="2"/></marker></defs><rect x="18" y="100" width="120" height="88" rx="16" fill="#e8f5f2" stroke="#087f78"/><text x="78" y="135" text-anchor="middle" font-size="17" fill="#19313d">輸入 x</text><text x="78" y="164" text-anchor="middle" font-size="24" font-weight="700" fill="#a84200">25°C</text><path d="M145 144H190" stroke="#087f78" stroke-width="3" marker-end="url(#arr1)"/><rect x="202" y="80" width="130" height="126" rx="18" fill="#123d47"/><text x="267" y="126" text-anchor="middle" font-size="18" fill="#fff">函數 f(x)</text><text x="267" y="160" text-anchor="middle" font-size="23" font-weight="700" fill="#ffc28e">2x + 30</text><path d="M340 144H386" stroke="#087f78" stroke-width="3" marker-end="url(#arr1)"/><rect x="398" y="100" width="115" height="88" rx="16" fill="#fff0df" stroke="#f97316"/><text x="455" y="135" text-anchor="middle" font-size="16" fill="#19313d">預測值</text><text x="455" y="164" text-anchor="middle" font-size="22" font-weight="700" fill="#a84200">80 kWh</text><text x="260" y="260" text-anchor="middle" font-size="16" fill="#536875">同一條規則，換一個輸入就得到另一個輸出</text></svg><figcaption>圖 1｜函數把一個輸入轉成預測值。圖中數值對應上方的示例規則。</figcaption></figure>
+      </div>
+      <div class="mini" style="margin-top:16px"><strong>讀公式：</strong>f 是規則的名字；f(25) 是「將 25 代入 f」；2 表示此示例規則中氣溫每增加 1°C，預測值增加 2 kWh；30 是 x = 0 時公式給出的值，<em>不代表此建築在 0°C 的可靠預測</em>。</div>
+      <h3 style="margin-top:26px">從表格走到座標圖</h3>
+      <p>橫軸放氣溫 x，縱軸放用電量 y。每一天是一個點，例如第 3 天是 (30, 100)。橘色直線是 f(x) = 2x + 30 的預測。</p>
+      <figure class="figure"><svg viewBox="0 0 760 390" role="img" aria-labelledby="plot-title plot-desc"><title id="plot-title">氣溫和用電量散點圖</title><desc id="plot-desc">三筆實際示例點分別是 20 度 70 kWh、25 度 80 kWh、30 度 100 kWh；預測線在 20、25、30 度時分別為 70、80、90 kWh。</desc><rect x="86" y="36" width="568" height="270" fill="#f8fbfb"/><g stroke="#d7e4e5" stroke-width="1"><path d="M86 306H654M86 252H654M86 198H654M86 144H654M86 90H654M86 36H654"/><path d="M86 36V306M228 36V306M370 36V306M512 36V306M654 36V306"/></g><path d="M86 306H654M86 306V36" stroke="#41616a" stroke-width="2"/><g fill="#536875" font-size="15"><text x="45" y="311">60</text><text x="45" y="257">70</text><text x="45" y="203">80</text><text x="45" y="149">90</text><text x="36" y="95">100</text><text x="36" y="41">110</text><text x="78" y="334">15</text><text x="219" y="334">20</text><text x="361" y="334">25</text><text x="503" y="334">30</text><text x="645" y="334">35</text><text x="340" y="375">氣溫 x（°C）</text><text x="12" y="26">用電量 y（kWh）</text></g><path d="M86 306L654 90" stroke="#f97316" stroke-width="4"/><g fill="#087f78" stroke="#fff" stroke-width="3"><circle cx="228" cy="252" r="8"/><circle cx="370" cy="198" r="8"/><circle cx="512" cy="90" r="8"/></g><circle cx="512" cy="144" r="7" fill="#f97316"/><path d="M512 98V136" stroke="#a84200" stroke-width="3" stroke-dasharray="5 4"/><text x="530" y="120" font-size="14" fill="#a84200">差 10 kWh</text><rect x="575" y="48" width="148" height="52" rx="10" fill="#fff" stroke="#d9e5e7"/><circle cx="592" cy="65" r="5" fill="#087f78"/><text x="607" y="70" font-size="14" fill="#19313d">實際紀錄</text><path d="M585 84H600" stroke="#f97316" stroke-width="3"/><text x="607" y="90" font-size="14" fill="#19313d">預測規則</text></svg><figcaption>圖 2｜第 3 天的實際值是 100 kWh，這條規則預測 90 kWh，因此差 10 kWh。示意圖的資料並非實際量測。</figcaption></figure>
+    </section>
+
+    <section class="section" id="error">
+      <h2>3. 絕對值與平方：如何衡量「差多少」</h2>
+      <p>預測值與實際值不一定相同。先用<strong>誤差 = 預測值 − 實際值</strong>描述方向：正數表示高估，負數表示低估。第 3 天的誤差是 90 − 100 = −10 kWh。</p>
+      <div class="grid"><div class="card"><h3>絕對值：只看距離</h3><div class="formula">|−10| = 10</div><p>絕對值把正負方向拿掉。|a − b| 表示兩個數在數線上相距多遠。高估 10 與低估 10，絕對誤差都是 10。</p></div><div class="card"><h3>平方：放大較大的誤差</h3><div class="formula">(−10)² = 100</div><p>平方也讓結果非負，但大誤差會被放大。例如誤差 2 的平方是 4，誤差 10 的平方是 100。平方誤差的單位是 kWh²。</p></div></div>
+      <figure class="figure" style="margin-top:16px"><svg viewBox="0 0 760 205" role="img" aria-labelledby="number-title number-desc"><title id="number-title">誤差數線圖</title><desc id="number-desc">數線上負十到零相距十，正十到零也相距十，兩者絕對值相同。</desc><path d="M70 103H690" stroke="#41616a" stroke-width="3"/><g stroke="#41616a" stroke-width="2"><path d="M160 92V114M380 92V114M600 92V114"/></g><g font-size="18" fill="#19313d"><text x="143" y="142">−10</text><text x="374" y="142">0</text><text x="590" y="142">+10</text></g><path d="M160 78Q270 12 380 78" fill="none" stroke="#f97316" stroke-width="3"/><path d="M380 78Q490 12 600 78" fill="none" stroke="#087f78" stroke-width="3"/><text x="238" y="35" fill="#a84200" font-size="16">距離 10</text><text x="463" y="35" fill="#087f78" font-size="16">距離 10</text><text x="380" y="186" text-anchor="middle" fill="#536875" font-size="16">正負代表方向；絕對值只看距離</text></svg><figcaption>圖 3｜誤差的正負與大小是兩回事；絕對值用來衡量大小。</figcaption></figure>
+    </section>
+
+    <section class="section" id="sum">
+      <h2>4. 求和符號：把多天的誤差合起來</h2>
+      <p>第 1、2、3 天的預測分別為 70、80、90 kWh，實際值為 70、80、100 kWh。若使用絕對誤差，三天依序是 0、0、10 kWh。</p>
+      <div class="formula">平均絕對誤差 = (0 + 0 + 10) ÷ 3 = <span class="hot">10/3 ≈ 3.33 kWh</span></div>
+      <p>資料變多時，不想把每一項都寫出來，就使用希臘字母 <strong>Σ（sigma）</strong> 表示「從指定起點一直加到終點」：</p>
+      <div class="formula">平均絕對誤差 = (1/n) Σ<sub>i=1</sub><sup>n</sup> |ŷ<sub>i</sub> − y<sub>i</sub>|</div>
+      <div class="grid" style="margin-top:16px"><div class="card"><h3>逐個符號讀</h3><ul><li><strong>n</strong>：資料筆數；此例 n = 3。</li><li><strong>i</strong>：目前數到第幾筆，從 1 到 n。</li><li><strong>y<sub>i</sub></strong>：第 i 筆實際用電量。</li><li><strong>ŷ<sub>i</sub></strong>：第 i 筆預測用電量；帽子表示「預測」。</li><li><strong>Σ</strong>：把每筆的絕對誤差加總。</li><li><strong>1/n</strong>：最後除以筆數，得到平均。</li></ul></div><div class="card"><h3>把公式展開，確認沒有魔法</h3><div class="formula">(1/3) × (|70−70| + |80−80| + |90−100|)</div><div class="formula" style="margin-top:10px">= (1/3) × (0 + 0 + 10) = 10/3</div><p>符號寫法比較短，計算步驟與普通的平均數完全相同。</p></div></div>
+      <div class="mini orange" style="margin-top:16px"><strong>注意：</strong>直接平均帶正負號的誤差，可能讓高估與低估互相抵消；因此常用絕對值或平方衡量誤差大小。</div>
+    </section>
+
+    <section class="section" id="extras">
+      <h2>5. 課堂公式還會遇到的三組記號</h2>
+      <div class="grid"><div class="card"><h3>指數與對數</h3><p>指數表示重複相乘：10² = 100。對數反過來問「10 要乘自己幾次才到 100？」所以 log<sub>10</sub>(100) = 2。</p><div class="formula">10² = 100 ⇄ log₁₀(100) = 2</div><p>之後讀到機率模型的對數損失時會用到對數。此處先記住它是指數的反向問題。</p></div><div class="card"><h3>集合與區間</h3><p>集合是把符合條件的對象放在一起。例如 A = {20, 25, 30} 是三個觀察到的氣溫。</p><div class="formula">[20, 30]：20 ≤ x ≤ 30</div><p>區間 [20, 30] 包含兩端；(20, 30) 不包含兩端。本例的氣溫都在 [20, 30] 內；拿公式預測 0°C 已超出觀察範圍，應特別小心。</p></div></div>
+      <div class="mini" style="margin-top:16px">本章只要求看懂這些記號的意思；對數函數的性質與定理證明，可以在課堂真正用到時再深入。</div>
+    </section>
+
+    <section class="section" id="ml">
+      <h2>6. 章末連結：機器學習怎麼使用這些數學</h2>
+      <p>在機器學習中，這條規則可以稱為<strong>預測模型</strong>。輸入氣溫 x，模型輸出預測值 ŷ。若有多筆已知答案的資料，就用<strong>損失函數</strong>把每筆預測與實際值的差距合成一個數字。</p>
+      <figure class="figure"><svg viewBox="0 0 900 230" role="img" aria-labelledby="flow-title flow-desc"><title id="flow-title">第一章數學與機器學習的關係</title><desc id="flow-desc">氣溫資料輸入預測函數，得到預測用電量，與實際用電量比較，計算每筆誤差，再以求和與平均得到整體損失。</desc><defs><marker id="arr2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6" fill="none" stroke="#087f78" stroke-width="2"/></marker></defs><g font-size="16" text-anchor="middle"><rect x="15" y="66" width="130" height="90" rx="14" fill="#e8f5f2" stroke="#087f78"/><text x="80" y="103" fill="#19313d">資料</text><text x="80" y="131" fill="#a84200" font-weight="700">氣溫 x</text><rect x="195" y="66" width="150" height="90" rx="14" fill="#123d47"/><text x="270" y="103" fill="#fff">預測函數</text><text x="270" y="131" fill="#ffc28e" font-weight="700">f(x)</text><rect x="395" y="66" width="140" height="90" rx="14" fill="#e8f5f2" stroke="#087f78"/><text x="465" y="103" fill="#19313d">預測結果</text><text x="465" y="131" fill="#a84200" font-weight="700">ŷ</text><rect x="585" y="66" width="135" height="90" rx="14" fill="#fff0df" stroke="#f97316"/><text x="652" y="103" fill="#19313d">逐筆比較</text><text x="652" y="131" fill="#a84200" font-weight="700">|ŷ − y|</text><rect x="770" y="66" width="115" height="90" rx="14" fill="#fff0df" stroke="#f97316"/><text x="828" y="103" fill="#19313d">加總平均</text><text x="828" y="131" fill="#a84200" font-weight="700">損失</text></g><g stroke="#087f78" stroke-width="3" marker-end="url(#arr2)"><path d="M151 111H185"/><path d="M351 111H385"/><path d="M541 111H575"/><path d="M726 111H760"/></g><text x="652" y="196" text-anchor="middle" fill="#536875" font-size="15">比較時也需要實際值 y</text></svg><figcaption>圖 4｜本章學的函數、絕對值與求和，正好構成「預測 → 衡量誤差」的基本流程。</figcaption></figure>
+      <div class="mini orange" style="margin-top:16px"><strong>到這裡先停：</strong>本章只會計算既定規則的預測與損失。後續章節才會學「如何調整規則，使損失變小」。</div>
+    </section>
+
+    <section class="section" id="practice">
+      <h2>7. 自我檢核：先作答，再展開解答</h2>
+      <p>請先紙筆作答。題目包括基本計算、案例應用與觀念判斷；不要只看答案是否相同，也要確認自己能解釋原因。</p>
+      <div class="q"><h3>題 1｜基本計算：代入函數</h3><p>沿用 f(x) = 2x + 30。氣溫為 27°C 時，預測用電量是多少？請寫出代入過程與單位。</p></div>
+      <div class="q"><h3>題 2｜基本計算：求和與平均</h3><p>三筆絕對誤差為 2、4、6 kWh。請用普通加法及 Σ 記號各寫一次平均絕對誤差，並算出答案。</p></div>
+      <div class="q"><h3>題 3｜案例應用：比較兩條規則</h3><p>三天實際用電量是 70、80、100 kWh。規則 A 預測 70、80、90；規則 B 預測 75、85、95。分別算出平均絕對誤差。只根據這三筆資料，哪一條規則的平均絕對誤差較小？</p></div>
+      <div class="q"><h3>題 4｜觀念判斷：正負抵消</h3><p>某模型兩次預測的帶符號誤差是 +10 與 −10 kWh。「平均誤差是 0，所以兩次預測都正確」這句話對嗎？請解釋。</p></div>
+      <div class="q"><h3>題 5｜觀念判斷：資料範圍</h3><p>我們只有 20–30°C 的三天示例資料。能否因為 f(0) = 30，就斷定這棟建築在 0°C 時用電必定是 30 kWh？為什麼？</p></div>
+      <div class="answer"><h3>逐步解答</h3>
+        <details><summary>題 1 解答</summary><p>f(27) = 2 × 27 + 30 = 54 + 30 = <strong>84 kWh</strong>。先以 27 取代 x，再依乘法、加法順序計算。</p></details>
+        <details><summary>題 2 解答</summary><p>普通寫法：(2 + 4 + 6) ÷ 3 = <strong>4 kWh</strong>。若令第 i 筆絕對誤差為 e<sub>i</sub>，則 (1/3)Σ<sub>i=1</sub><sup>3</sup> e<sub>i</sub> = 4 kWh。Σ 表示把第 1 到第 3 筆加起來。</p></details>
+        <details><summary>題 3 解答</summary><p>規則 A 的絕對誤差為 |70−70|、|80−80|、|90−100|，即 0、0、10；平均為 <strong>10/3 ≈ 3.33 kWh</strong>。規則 B 的絕對誤差為 5、5、5；平均為 <strong>5 kWh</strong>。因此就這三筆資料的平均絕對誤差而言，A 較小。這仍不能保證 A 在未來資料也較好。</p></details>
+        <details><summary>題 4 解答</summary><p><strong>不對。</strong>帶符號誤差平均為 (10 + (−10)) ÷ 2 = 0，是高估與低估互相抵消。兩次絕對誤差都是 10，平均絕對誤差為 (10 + 10) ÷ 2 = 10 kWh。</p></details>
+        <details><summary>題 5 解答</summary><p><strong>不能。</strong>0°C 超出觀察到的 20–30°C 範圍。代入公式確實得到 30 kWh，但這只是公式給的數字；缺少 0°C 附近的證據，無法斷定現實用電必定如此。</p></details>
+      </div>
+      <div class="mini" style="margin-top:18px"><strong>進入第 2 章前：</strong>能不看解答完成題 1–3，並用自己的話說清楚題 4 的抵消問題與題 5 的資料範圍限制。若有卡住的題目，可以直接告訴我題號與你的想法，我們會記入下方紀錄。</div>
+    </section>
+
+    <section class="section" id="record">
+      <h2>8. 我的疑問與錯誤紀錄</h2>
+      <div class="mini" style="margin-bottom:16px"><strong>學習進度｜2026-12-24：</strong>你回報已完成本章 5 題練習，全部答對。依本章檢核標準，可進入第 2 章。</div>
+      <p>此區只記錄實際學習互動。你提出不清楚的概念或回答練習題時，我會把當時的問題、想法與修正寫回本檔，讓你之後能重新開啟檢視。</p>
+      <div class="table-wrap record"><table><thead><tr><th>日期與題目</th><th>當時的提問或答案</th><th>卡住的觀念</th><th>修正說明</th><th>複習狀態</th></tr></thead><tbody><!-- 實際互動後在此新增紀錄；不預填 -->
+      </tbody></table></div>
+      <p class="muted">目前尚無疑問或錯誤紀錄。</p>
+    </section>
+    <footer class="footer">第 1 章完 · <a href="02_向量與矩陣.html">前往第 2 章：向量與矩陣</a>。本文資料與圖均為教學示例；內容依本專案課程大綱設計，可離線開啟。</footer>
+  </main>
+</body>
+</html>

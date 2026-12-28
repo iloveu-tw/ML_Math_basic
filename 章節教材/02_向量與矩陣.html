@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 2 章｜向量與矩陣</title>
+  <style>
+    :root{color-scheme:light;--ink:#19313d;--muted:#536875;--paper:#f4f8f8;--card:#fff;--line:#d9e5e7;--teal:#087f78;--navy:#123d47;--soft:#e8f5f2;--orange:#f97316;--orange-ink:#a84200;--orange-soft:#fff0df}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif}a{color:#086d69}strong{color:var(--orange-ink);background:linear-gradient(transparent 58%,var(--orange-soft) 58%)}p{margin:8px 0 16px}h1,h2,h3{line-height:1.35}h1{font-size:clamp(2.1rem,4vw,3.4rem);margin:10px 0}h2{font-size:1.65rem;margin:0 0 16px}h3{font-size:1.16rem;margin:0 0 8px}.hero{background:linear-gradient(130deg,#123d47,#126c71);color:#fff;padding:52px max(24px,calc((100vw - 1080px)/2)) 54px}.hero p{color:#e1f1ef;max-width:780px}.eyebrow{color:#9fe7de;font-weight:800;letter-spacing:.14em;font-size:.8rem}.pill{display:inline-block;border:1px solid #93d2cb;border-radius:999px;padding:2px 12px;font-size:.8rem;margin-right:8px;color:#e4f4f1}.shell{max-width:1128px;margin:auto;padding:28px 24px 80px}.nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 28px}.nav a{background:#fff;border:1px solid var(--line);padding:6px 12px;border-radius:999px;text-decoration:none;font-size:.88rem}.section{margin:0 0 44px}.section>p:first-of-type{max-width:850px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 4px 16px #173d4710}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.mini{background:var(--soft);border-left:4px solid var(--teal);padding:15px 18px;border-radius:0 10px 10px 0}.orange{background:var(--orange-soft);border-left-color:var(--orange)}.formula{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:1.04rem;background:#eef4f5;border:1px solid var(--line);padding:12px 15px;border-radius:10px;overflow:auto;white-space:nowrap}.hot{color:var(--orange-ink);font-weight:800}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;background:#fff;min-width:560px}th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line)}th{background:#eaf3f1}tr:last-child td{border-bottom:0}.figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}.figure svg{width:100%;height:auto;display:block}.figure figcaption{font-size:.9rem;color:var(--muted);padding:6px 8px}.q{background:#fff;border:1px solid var(--line);border-radius:13px;padding:18px 20px;margin:12px 0}.q h3{color:var(--navy)}.answer{margin-top:14px}.answer details{background:#fff;border:1px solid var(--line);border-radius:12px;margin:10px 0;padding:12px 16px}.answer summary{cursor:pointer;font-weight:800;color:#0a6d67}.answer p{margin:9px 0}.muted{color:var(--muted)}ul,ol{padding-left:1.4em}li{margin:4px 0}.record{min-height:100px}.footer{border-top:1px solid var(--line);padding:18px 0;color:var(--muted);font-size:.88rem}.mathmatrix{display:inline-grid;grid-auto-flow:row;gap:2px;vertical-align:middle;padding:4px 11px;border-left:2px solid #19313d;border-right:2px solid #19313d;font:1.06rem/1.55 ui-monospace,SFMono-Regular,Consolas,monospace}.mathmatrix span{white-space:pre}.mathline{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.mathline .sym{font:1.15rem ui-monospace,SFMono-Regular,Consolas,monospace}.mathbox{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 16px;overflow:auto}.tiny{font-size:.86rem}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@media(max-width:720px){.hero{padding:38px 24px}.grid{grid-template-columns:1fr}.card{padding:18px}.shell{padding:22px 16px 60px}}
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="eyebrow">機器學習數學基礎 · 第 2 章</div>
+    <h1>向量與矩陣：把多筆資料一起算</h1>
+    <p>第一章只用氣溫預測用電。現在多加一個「冷氣運轉時數」，看看如何把每一天整理成向量，再把三天資料整理成矩陣。</p>
+    <span class="pill">起點：第一章的函數與代入</span><span class="pill">建議：分兩次，每次約 60–90 分鐘</span>
+  </header>
+  <main class="shell">
+    <nav class="nav" aria-label="本章目錄"><a href="../機器學習數學基礎_課前複習路徑.html">返回總綱</a><a href="01_函數與代數.html">回第一章</a><a href="#case">案例</a><a href="#vector">向量</a><a href="#matrix">矩陣</a><a href="#multiply">乘法與維度</a><a href="#geometry">距離</a><a href="#ml">機器學習連結</a><a href="#practice">練習</a><a href="#record">學習紀錄</a></nav>
+
+    <section class="section" id="case">
+      <h2>1. 一天有不只一個資訊</h2>
+      <p>沿用第一章三天的實際用電量，再假設我們也記錄當天的冷氣運轉時數。以下數字都是<strong>教學示例</strong>，不是實際建築量測資料；它們只用來練習資料表示與計算。</p>
+      <div class="grid"><div class="card"><h3>三天資料表</h3><div class="table-wrap"><table><thead><tr><th>日期</th><th>氣溫 t（°C）</th><th>運轉時數 h（小時）</th><th>實際用電 y（kWh）</th></tr></thead><tbody><tr><td>第 1 天</td><td>20</td><td>2</td><td>70</td></tr><tr><td>第 2 天</td><td>25</td><td>2</td><td>80</td></tr><tr><td>第 3 天</td><td>30</td><td>3</td><td>100</td></tr></tbody></table></div></div><div class="card"><h3>先分清角色</h3><p><strong>特徵</strong>：用來預測的資訊，此例是氣溫 t 與運轉時數 h。</p><p><strong>目標值</strong>：想預測的答案，此例是實際用電 y。</p><p>我們要把兩個特徵交給同一條規則，求出一個預測值 ŷ。資料表中每一列代表一天，每一個特徵欄代表一種輸入。</p></div></div>
+    </section>
+
+    <section class="section" id="vector">
+      <h2>2. 向量：把同一筆資料排在一起</h2>
+      <p>第 1 天的兩個特徵是 20°C 與 2 小時。可以按固定順序寫成向量 <strong>x₁ = (20, 2)</strong>。第 2、3 天則是 x₂ = (25, 2)、x₃ = (30, 3)。下標 1、2、3 表示第幾筆資料。</p>
+      <figure class="figure"><svg viewBox="0 0 850 260" role="img" aria-labelledby="v-title v-desc"><title id="v-title">資料列變成特徵向量</title><desc id="v-desc">第 1 天氣溫 20 度、冷氣運轉 2 小時，依序組成向量 x1 等於 20、2；第 2 天為 25、2；第 3 天為 30、3。</desc><defs><marker id="arr-v" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6" fill="none" stroke="#087f78" stroke-width="2"/></marker></defs><g font-size="18" fill="#19313d"><rect x="20" y="34" width="300" height="190" rx="15" fill="#f1f8f6" stroke="#d9e5e7"/><text x="52" y="72" font-weight="700">資料表的一列</text><text x="55" y="119">第 1 天</text><text x="55" y="158">氣溫：20°C</text><text x="55" y="194">運轉：2 小時</text><rect x="510" y="48" width="300" height="162" rx="15" fill="#fff0df" stroke="#f97316"/><text x="545" y="91" font-weight="700">第 1 天的特徵向量</text><text x="545" y="146" font-size="32" fill="#a84200">x₁ = (20, 2)</text><text x="545" y="184" font-size="15" fill="#536875">順序固定：先氣溫，後時數</text></g><path d="M340 128H480" stroke="#087f78" stroke-width="4" marker-end="url(#arr-v)"/></svg><figcaption>圖 1｜向量把同一天的多個特徵按固定順序排列。更換順序而不改公式，預測就會出錯。</figcaption></figure>
+      <div class="grid" style="margin-top:16px"><div class="card"><h3>向量有幾個位置？</h3><p>x₁ = (20, 2) 有<strong>兩個元素</strong>，所以是二維特徵向量。這裡的「二維」只指兩個數，不代表一定要畫在地圖上。</p><p>列向量也可直立寫成上下兩格；只是排版不同，元素順序仍須一致。</p></div><div class="card"><h3>先不要直接比較大小</h3><p>20°C 與 2 小時有不同單位。數字 20 比 2 大，並不表示氣溫一定「比較重要」。特徵尺度如何處理，會在後續資料前處理時討論。</p></div></div>
+    </section>
+
+    <section class="section" id="matrix">
+      <h2>3. 矩陣：把多筆向量疊起來</h2>
+      <p>把三天的特徵依序排成三列，就得到資料矩陣 <strong>X</strong>。通常約定：<strong>列是資料筆數，欄是特徵種類</strong>。</p>
+      <div class="mathbox"><div class="mathline"><span class="sym">X =</span><span class="mathmatrix" aria-label="三列兩欄矩陣，第一列 20 2，第二列 25 2，第三列 30 3"><span>20   2</span><span>25   2</span><span>30   3</span></span><span class="sym">→ 3 列 × 2 欄，記作 3×2</span></div></div>
+      <figure class="figure" style="margin-top:16px"><svg viewBox="0 0 850 350" role="img" aria-labelledby="m-title m-desc"><title id="m-title">三乘二矩陣的列與欄</title><desc id="m-desc">矩陣 X 有三列，分別對應三天；兩欄，分別對應氣溫和冷氣運轉時數。</desc><g font-size="19" text-anchor="middle"><rect x="184" y="52" width="444" height="225" rx="12" fill="#f7fbfb" stroke="#d9e5e7"/><rect x="188" y="56" width="218" height="217" fill="#e8f5f2"/><rect x="406" y="56" width="218" height="217" fill="#fff0df"/><path d="M406 55V273M188 128H624M188 200H624" stroke="#d1e0e1" stroke-width="2"/><g fill="#19313d"><text x="297" y="101">20</text><text x="515" y="101">2</text><text x="297" y="173">25</text><text x="515" y="173">2</text><text x="297" y="245">30</text><text x="515" y="245">3</text></g><g fill="#536875" font-size="16"><text x="297" y="35">第 1 欄：氣溫</text><text x="515" y="35">第 2 欄：時數</text><text x="115" y="101">第 1 天</text><text x="115" y="173">第 2 天</text><text x="115" y="245">第 3 天</text></g><text x="406" y="325" fill="#a84200" font-weight="700">X 的形狀：3×2</text></g></svg><figcaption>圖 2｜三列代表三天，兩欄代表兩種特徵。矩陣的「形狀」就是列數 × 欄數。</figcaption></figure>
+      <div class="grid" style="margin-top:16px"><div class="card"><h3>轉置：列與欄互換</h3><p>把 X 的列與欄對調，得到 X<sup>T</sup>。原本 3×2，轉置後就是 <strong>2×3</strong>。</p><div class="mathbox"><div class="mathline"><span class="sym">X<sup>T</sup> =</span><span class="mathmatrix" aria-label="兩列三欄矩陣，第一列 20 25 30，第二列 2 2 3"><span>20  25  30</span><span> 2   2   3</span></span></div></div></div><div class="card"><h3>轉置不會改掉資料</h3><p>X 的第一欄是三天氣溫 20、25、30；轉置後，它變成 X<sup>T</sup> 的第一列。數值沒有改變，只是排列方向改變。</p><div class="mini orange"><strong>常見混淆：</strong>3×2 與 2×3 不一樣；「三筆資料、兩種特徵」應讀作 3×2。</div></div></div>
+    </section>
+
+    <section class="section" id="multiply">
+      <h2>4. 內積與矩陣乘法：把特徵變成預測</h2>
+      <p>先給兩種特徵各一個權重：氣溫的權重 2、運轉時數的權重 5。另給固定起點 b = 20。此例的規則是：</p>
+      <div class="formula">預測用電量 ŷ = 2 × 氣溫 + 5 × 運轉時數 + 20</div>
+      <p>這些係數只是教學示例。權重 2 的單位是 kWh/°C，權重 5 是 kWh/小時，固定起點 20 是 kWh。相乘後每一項才能相加成 kWh。</p>
+      <div class="grid"><div class="card"><h3>一筆資料：向量內積</h3><p>第 2 天的特徵向量是 x₂ = (25, 2)，權重向量是 w = (2, 5)。對應位置相乘再相加，稱為<strong>內積</strong>。</p><div class="formula">x₂ · w = 25×2 + 2×5 = 60</div><p>再加固定起點 b = 20，得到 ŷ₂ = <strong>80 kWh</strong>。</p></div><div class="card"><h3>三筆資料：矩陣一次算</h3><p>把 w 直立寫成 2×1 列向量，就可以做 Xw。每一列都與 w 做一次內積。</p><div class="mathbox"><div class="mathline"><span class="sym">Xw =</span><span class="mathmatrix" aria-label="三列兩欄資料矩陣"><span>20   2</span><span>25   2</span><span>30   3</span></span><span class="sym">×</span><span class="mathmatrix" aria-label="兩列一欄權重向量"><span>2</span><span>5</span></span><span class="sym">=</span><span class="mathmatrix" aria-label="三列一欄結果，50 60 75"><span>50</span><span>60</span><span>75</span></span></div></div><p>再對每筆結果各加 20，預測是 <strong>(70, 80, 95) kWh</strong>。</p></div></div>
+      <figure class="figure" style="margin-top:16px"><svg viewBox="0 0 900 275" role="img" aria-labelledby="dim-title dim-desc"><title id="dim-title">矩陣乘法的維度配對</title><desc id="dim-desc">三乘二資料矩陣乘二乘一權重向量，內側的兩個 2 必須相同，結果是三乘一，每一天得到一個預測前的加權總和。</desc><g font-size="22" text-anchor="middle"><rect x="55" y="75" width="220" height="106" rx="18" fill="#e8f5f2" stroke="#087f78"/><text x="165" y="119" fill="#19313d">資料矩陣 X</text><text x="165" y="153" fill="#a84200" font-weight="700">3 × 2</text><text x="328" y="144" font-size="34" fill="#19313d">×</text><rect x="380" y="75" width="210" height="106" rx="18" fill="#fff0df" stroke="#f97316"/><text x="485" y="119" fill="#19313d">權重向量 w</text><text x="485" y="153" fill="#a84200" font-weight="700">2 × 1</text><text x="635" y="144" font-size="34" fill="#19313d">=</text><rect x="690" y="75" width="160" height="106" rx="18" fill="#e8f5f2" stroke="#087f78"/><text x="770" y="119" fill="#19313d">結果 Xw</text><text x="770" y="153" fill="#a84200" font-weight="700">3 × 1</text><path d="M245 205Q430 260 510 205" fill="none" stroke="#f97316" stroke-width="3"/><text x="405" y="255" fill="#a84200" font-size="17">內側維度 2 必須相同</text></g></svg><figcaption>圖 3｜維度判斷法：(3×2) × (2×1) → (3×1)。內側兩個數相同才可相乘；外側兩個數是結果的形狀。</figcaption></figure>
+      <div class="mini orange" style="margin-top:16px"><strong>重要：</strong>矩陣乘法不是把相同位置的數字直接相乘。它會對「每一列」與「每一欄」做內積；此例每一列對應一天，每天得到一個加權總和。</div>
+    </section>
+
+    <section class="section" id="geometry">
+      <h2>5. 長度與距離：向量還能表示位置</h2>
+      <p>向量也能畫成從原點出發的箭頭。先用沒有單位的簡單例子 <strong>v = (3, 4)</strong>，可與座標原點形成直角三角形。由畢氏定理，長度是 √(3² + 4²) = <strong>5</strong>。</p>
+      <figure class="figure"><svg viewBox="0 0 700 330" role="img" aria-labelledby="geo-title geo-desc"><title id="geo-title">向量三四五直角三角形</title><desc id="geo-desc">向量 v 等於三、四，從原點到座標點三、四；水平長三，垂直長四，向量長度五。</desc><defs><marker id="arr-g" markerWidth="11" markerHeight="11" refX="9" refY="3" orient="auto"><path d="M0 0L10 3L0 6" fill="none" stroke="#f97316" stroke-width="2"/></marker></defs><path d="M90 270H620M90 270V32" stroke="#41616a" stroke-width="2"/><path d="M90 270H390V70" fill="none" stroke="#087f78" stroke-width="3" stroke-dasharray="7 6"/><path d="M90 270L390 70" stroke="#f97316" stroke-width="5" marker-end="url(#arr-g)"/><path d="M370 270V250H390" fill="none" stroke="#087f78" stroke-width="2"/><g fill="#19313d" font-size="18"><text x="68" y="295">(0,0)</text><text x="398" y="65">(3,4)</text><text x="230" y="298">水平 3</text><text x="405" y="178">垂直 4</text><text x="205" y="148" fill="#a84200" font-weight="700">長度 5</text></g></svg><figcaption>圖 4｜向量 (3, 4) 的長度是 5。先用無單位座標理解幾何，再回到實際資料。</figcaption></figure>
+      <div class="grid" style="margin-top:16px"><div class="card"><h3>兩個點的距離</h3><p>若 A = (1, 1)，B = (4, 5)，從 A 到 B 的差是 (4−1, 5−1) = (3, 4)，距離也是 5。</p><div class="formula">距離(A,B) = √[(4−1)² + (5−1)²] = 5</div></div><div class="card"><h3>實際特徵要注意單位</h3><p>我們的氣溫是 °C、時數是小時。直接算 (氣溫, 時數) 的幾何距離，會混合不同單位，也可能讓數值範圍較大的特徵主導結果。之後學 KNN、分群與資料前處理時，會再處理尺度問題。</p></div></div>
+    </section>
+
+    <section class="section" id="ml">
+      <h2>6. 章末連結：機器學習如何使用向量與矩陣</h2>
+      <p>機器學習常把一筆資料表示成<strong>特徵向量</strong>，把全部資料表示成<strong>資料矩陣</strong>。一個簡單線性模型可寫成 ŷ = Xw + b：X 裝資料、w 裝各特徵的權重、b 是加在每筆結果上的固定值。</p>
+      <figure class="figure"><svg viewBox="0 0 900 250" role="img" aria-labelledby="flow-title flow-desc"><title id="flow-title">線性模型矩陣流程</title><desc id="flow-desc">三天資料和兩種特徵組成三乘二矩陣 X，乘二乘一權重 w，得到三乘一結果，再每筆加二十 kWh，得到三天的預測 70、80、95 kWh。</desc><defs><marker id="arr-f" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6" fill="none" stroke="#087f78" stroke-width="2"/></marker></defs><g font-size="17" text-anchor="middle"><rect x="16" y="68" width="170" height="112" rx="15" fill="#e8f5f2" stroke="#087f78"/><text x="101" y="105" fill="#19313d">資料 X</text><text x="101" y="135" fill="#a84200" font-weight="700">3 天 × 2 特徵</text><rect x="245" y="68" width="170" height="112" rx="15" fill="#fff0df" stroke="#f97316"/><text x="330" y="105" fill="#19313d">權重 w</text><text x="330" y="135" fill="#a84200" font-weight="700">2 個權重</text><rect x="474" y="68" width="170" height="112" rx="15" fill="#e8f5f2" stroke="#087f78"/><text x="559" y="105" fill="#19313d">Xw</text><text x="559" y="135" fill="#a84200" font-weight="700">50、60、75</text><rect x="703" y="68" width="180" height="112" rx="15" fill="#fff0df" stroke="#f97316"/><text x="793" y="105" fill="#19313d">每筆 + 20</text><text x="793" y="135" fill="#a84200" font-weight="700">70、80、95</text></g><g stroke="#087f78" stroke-width="3" marker-end="url(#arr-f)"><path d="M195 123H232"/><path d="M424 123H461"/><path d="M653 123H690"/></g><text x="448" y="224" text-anchor="middle" font-size="16" fill="#536875">最後一個結果對應第 3 天；真實值 100 kWh，預測值 95 kWh</text></svg><figcaption>圖 5｜將資料排列好後，同一組權重能一次算出多筆預測。此處權重是示例值，尚未討論如何學得。</figcaption></figure>
+      <div class="mini orange" style="margin-top:16px"><strong>本章到此為止：</strong>現在要能讀懂並計算 ŷ = Xw + b。第 3、4 章才會學如何利用誤差調整 w 與 b；第 6 章會討論模型在新資料上是否仍可靠。</div>
+    </section>
+
+    <section class="section" id="practice">
+      <h2>7. 自我檢核：先作答，再展開解答</h2>
+      <p>請先用紙筆作答，特別留意數值順序、矩陣維度與單位。題 1–3 是進入下一章前的基本門檻。</p>
+      <div class="q"><h3>題 1｜基本：資料形狀</h3><p>若有 4 天資料，每天記錄氣溫、運轉時數、濕度三個特徵，資料矩陣應是幾列幾欄？寫成「列數 × 欄數」。</p></div>
+      <div class="q"><h3>題 2｜基本：內積</h3><p>特徵向量 x = (25, 2)，權重向量 w = (2, 5)。請手算 x · w。若另有 b = 20 kWh，預測值是多少？</p></div>
+      <div class="q"><h3>題 3｜案例：三天預測</h3><p>使用本章的 X、w = (2, 5) 與 b = 20，算出第 3 天的預測值。與實際 100 kWh 相比，預測值少多少？</p></div>
+      <div class="q"><h3>題 4｜觀念：轉置與相乘</h3><p>X 是 3×2。X<sup>T</sup> 的形狀為何？若 w 是 2×1，Xw 能相乘嗎？結果的形狀為何？X<sup>T</sup>w 能相乘嗎？</p></div>
+      <div class="q"><h3>題 5｜基本：長度與距離</h3><p>在無單位座標中，A = (1, 1)，B = (4, 5)。A 到 B 的差向量與距離各是多少？</p></div>
+      <div class="q"><h3>題 6｜觀念：不同單位</h3><p>「氣溫數值 30 比運轉時數 3 大十倍，所以氣溫一定比運轉時數重要十倍。」這句話對嗎？請說明。</p></div>
+      <div class="answer"><h3>逐步解答</h3>
+        <details><summary>題 1 解答</summary><p>每天是一列，所以有 4 列；每種特徵是一欄，所以有 3 欄。資料矩陣形狀是 <strong>4×3</strong>。</p></details>
+        <details><summary>題 2 解答</summary><p>對應位置相乘再相加：25×2 + 2×5 = 50 + 10 = <strong>60 kWh</strong>。再加 b = 20 kWh，預測值為 <strong>80 kWh</strong>。</p></details>
+        <details><summary>題 3 解答</summary><p>第 3 天特徵是 (30, 3)。內積為 30×2 + 3×5 = 60 + 15 = 75 kWh；加上 b = 20 kWh 得 <strong>95 kWh</strong>。實際為 100 kWh，因此預測值少 <strong>5 kWh</strong>。</p></details>
+        <details><summary>題 4 解答</summary><p>X<sup>T</sup> 是 <strong>2×3</strong>。Xw 是 (3×2) × (2×1)，內側都是 2，所以能相乘，結果是 <strong>3×1</strong>。X<sup>T</sup>w 是 (2×3) × (2×1)，內側 3 與 2 不同，所以<strong>不能相乘</strong>。</p></details>
+        <details><summary>題 5 解答</summary><p>從 A 指向 B 的差向量是 B − A = (4−1, 5−1) = <strong>(3, 4)</strong>。距離為 √(3² + 4²) = √25 = <strong>5</strong>。</p></details>
+        <details><summary>題 6 解答</summary><p><strong>不對。</strong>30 的單位是 °C，3 的單位是小時，不能只比原始數字大小就推論重要性。模型中的權重、資料尺度與預測目標也會影響解讀；本例只是示範資料排列與運算。</p></details>
+      </div>
+      <div class="mini" style="margin-top:18px"><strong>進入第 3 章前：</strong>不看解答完成題 1–3，並能解釋題 4 的維度判斷及題 6 的單位問題。若有卡住的題目，告訴我題號與你的想法，我會協助釐清並記在下方。</div>
+    </section>
+
+    <section class="section" id="record">
+      <h2>8. 我的疑問與錯誤紀錄</h2>
+      <div class="mini" style="margin-bottom:16px"><strong>學習進度｜2026-12-26：</strong>你回報已完成本章練習，全部能正確回答，沒有錯題。依本章檢核標準，可進入第 3 章。</div>
+      <p>此區只記錄實際學習互動。你提出不清楚的概念或回答練習題時，我會把當時的問題、想法與修正寫回本檔，方便日後複習。</p>
+      <div class="table-wrap record"><table><thead><tr><th>日期與題目</th><th>當時的提問或答案</th><th>卡住的觀念</th><th>修正說明</th><th>複習狀態</th></tr></thead><tbody><!-- 實際互動後在此新增紀錄；不預填 -->
+      </tbody></table></div>
+      <p class="muted">目前尚無疑問或錯誤紀錄。</p>
+    </section>
+    <footer class="footer">第 2 章完 · <a href="03_導數與偏導數.html">前往第 3 章：導數與偏導數</a>。本文資料與圖均為教學示例；可離線開啟。</footer>
+  </main>
+</body>
+</html>

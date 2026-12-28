@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 3 章｜導數與偏導數</title>
+  <style>
+    :root{color-scheme:light;--ink:#19313d;--muted:#536875;--paper:#f4f8f8;--card:#fff;--line:#d9e5e7;--teal:#087f78;--navy:#123d47;--soft:#e8f5f2;--orange:#f97316;--orange-ink:#a84200;--orange-soft:#fff0df}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif}a{color:#086d69}strong{color:var(--orange-ink);background:linear-gradient(transparent 58%,var(--orange-soft) 58%)}p{margin:8px 0 16px}h1,h2,h3{line-height:1.35}h1{font-size:clamp(2.1rem,4vw,3.4rem);margin:10px 0}h2{font-size:1.65rem;margin:0 0 16px}h3{font-size:1.16rem;margin:0 0 8px}.hero{background:linear-gradient(130deg,#123d47,#126c71);color:#fff;padding:52px max(24px,calc((100vw - 1080px)/2)) 54px}.hero p{color:#e1f1ef;max-width:780px}.eyebrow{color:#9fe7de;font-weight:800;letter-spacing:.14em;font-size:.8rem}.pill{display:inline-block;border:1px solid #93d2cb;border-radius:999px;padding:2px 12px;font-size:.8rem;margin-right:8px;color:#e4f4f1}.shell{max-width:1128px;margin:auto;padding:28px 24px 80px}.nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 28px}.nav a{background:#fff;border:1px solid var(--line);padding:6px 12px;border-radius:999px;text-decoration:none;font-size:.88rem}.section{margin:0 0 44px}.section>p:first-of-type{max-width:850px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 4px 16px #173d4710}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.mini{background:var(--soft);border-left:4px solid var(--teal);padding:15px 18px;border-radius:0 10px 10px 0}.orange{background:var(--orange-soft);border-left-color:var(--orange)}.formula{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:1.04rem;background:#eef4f5;border:1px solid var(--line);padding:12px 15px;border-radius:10px;overflow:auto;white-space:nowrap}.hot{color:var(--orange-ink);font-weight:800}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;background:#fff;min-width:560px}th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line)}th{background:#eaf3f1}tr:last-child td{border-bottom:0}.figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}.figure svg{width:100%;height:auto;display:block}.figure figcaption{font-size:.9rem;color:var(--muted);padding:6px 8px}.q{background:#fff;border:1px solid var(--line);border-radius:13px;padding:18px 20px;margin:12px 0}.q h3{color:var(--navy)}.answer{margin-top:14px}.answer details{background:#fff;border:1px solid var(--line);border-radius:12px;margin:10px 0;padding:12px 16px}.answer summary{cursor:pointer;font-weight:800;color:#0a6d67}.answer p{margin:9px 0}.muted{color:var(--muted)}ul,ol{padding-left:1.4em}li{margin:4px 0}.record{min-height:100px}.footer{border-top:1px solid var(--line);padding:18px 0;color:var(--muted);font-size:.88rem}@media(max-width:720px){.hero{padding:38px 24px}.grid{grid-template-columns:1fr}.card{padding:18px}.shell{padding:22px 16px 60px}}
+  </style>
+</head>
+<body>
+  <header class="hero"><div class="eyebrow">機器學習數學基礎 · 第 3 章</div><h1>導數與偏導數：誤差會怎麼變？</h1><p>前兩章學會算預測。現在問：如果稍微調整預測公式，誤差會增加還是減少？這就是導數要回答的問題。</p><span class="pill">起點：函數、平方與向量</span><span class="pill">建議：分兩次，每次約 60–90 分鐘</span></header>
+  <main class="shell">
+    <nav class="nav" aria-label="本章目錄"><a href="../機器學習數學基礎_課前複習路徑.html">返回總綱</a><a href="02_向量與矩陣.html">回第二章</a><a href="#case">案例</a><a href="#slope">斜率與導數</a><a href="#rules">求導規則</a><a href="#partial">偏導數</a><a href="#chain">鏈鎖律</a><a href="#ml">機器學習連結</a><a href="#practice">練習</a><a href="#record">學習紀錄</a></nav>
+
+    <section class="section" id="case">
+      <h2>1. 從用電預測重新出發</h2>
+      <p>沿用第一章的三天<strong>教學示例資料</strong>：氣溫 20、25、30°C，實際用電量 70、80、100 kWh。為了先看清導數，本章暫時只用氣溫這一個特徵。令 x 表示「比 20°C 高幾個 5°C」，所以三天的 x 是 0、1、2。這只是換一個刻度，並未增加新資料。</p>
+      <div class="grid"><div class="card"><h3>把氣溫換成簡單刻度</h3><div class="formula">x = (氣溫 − 20) ÷ 5</div><div class="table-wrap" style="margin-top:12px"><table><thead><tr><th>氣溫</th><th>x</th><th>實際用電 y</th></tr></thead><tbody><tr><td>20°C</td><td>0</td><td>70 kWh</td></tr><tr><td>25°C</td><td>1</td><td>80 kWh</td></tr><tr><td>30°C</td><td>2</td><td>100 kWh</td></tr></tbody></table></div></div><div class="card"><h3>用一條可調的規則預測</h3><div class="formula">預測值 ŷ = wx + b</div><p><strong>w</strong> 是 x 每增加 1 時，預測用電量增加多少 kWh；<strong>b</strong> 是 x = 0 時的預測值。先選 w = 10、b = 70。</p><p>第三天 x = 2，預測 ŷ = 10×2 + 70 = <strong>90 kWh</strong>，但實際是 100 kWh。</p></div></div>
+      <figure class="figure" style="margin-top:16px"><svg viewBox="0 0 820 240" role="img" aria-labelledby="case-title case-desc"><title id="case-title">氣溫資料換刻度並代入預測模型</title><desc id="case-desc">三十度減二十度再除以五得到 x 等於二；使用 w 等於十、b 等於七十，得到預測九十 kWh，與實際一百 kWh 相差十。</desc><defs><marker id="arr-c" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6" fill="none" stroke="#087f78" stroke-width="2"/></marker></defs><g font-size="18" text-anchor="middle"><rect x="18" y="65" width="145" height="100" rx="14" fill="#e8f5f2" stroke="#087f78"/><text x="90" y="103" fill="#19313d">氣溫</text><text x="90" y="137" fill="#a84200" font-weight="700">30°C</text><rect x="220" y="65" width="145" height="100" rx="14" fill="#e8f5f2" stroke="#087f78"/><text x="292" y="103" fill="#19313d">換刻度</text><text x="292" y="137" fill="#a84200" font-weight="700">x = 2</text><rect x="422" y="65" width="165" height="100" rx="14" fill="#123d47"/><text x="504" y="103" fill="#fff">ŷ = wx + b</text><text x="504" y="137" fill="#ffc28e" font-weight="700">預測 90</text><rect x="644" y="65" width="160" height="100" rx="14" fill="#fff0df" stroke="#f97316"/><text x="724" y="103" fill="#19313d">實際 100</text><text x="724" y="137" fill="#a84200" font-weight="700">少 10 kWh</text></g><g stroke="#087f78" stroke-width="3" marker-end="url(#arr-c)"><path d="M174 115H207"/><path d="M376 115H409"/><path d="M598 115H631"/></g></svg><figcaption>圖 1｜本章只研究「調整 w 或 b 時，第三天的平方誤差如何變」。這組數字是教學示例。</figcaption></figure>
+    </section>
+
+    <section class="section" id="slope">
+      <h2>2. 先理解斜率，再理解導數</h2>
+      <p>看第 3 天，暫時固定 b = 70。預測值是 2w + 70，實際值是 100。用<strong>平方誤差</strong>衡量差距：</p>
+      <div class="formula">L(w) = (預測 − 實際)² = (2w + 70 − 100)² = <span class="hot">(2w − 30)²</span></div>
+      <p>這裡的 L 是「loss，損失」，數值越小表示這一筆預測的平方誤差越小。先代入幾個 w，不用微分也能看到趨勢：</p>
+      <div class="table-wrap"><table><thead><tr><th>w</th><th>第 3 天預測 2w+70</th><th>平方誤差 L(w)</th></tr></thead><tbody><tr><td>9</td><td>88 kWh</td><td>(88−100)² = 144 kWh²</td></tr><tr><td>10</td><td>90 kWh</td><td>(90−100)² = 100 kWh²</td></tr><tr><td>11</td><td>92 kWh</td><td>(92−100)² = 64 kWh²</td></tr><tr><td>15</td><td>100 kWh</td><td>0 kWh²</td></tr></tbody></table></div>
+      <div class="grid" style="margin-top:16px"><div class="card"><h3>平均斜率</h3><p>w 從 10 到 11，L 從 100 降到 64。這段的平均變化率是：</p><div class="formula">(64 − 100) ÷ (11 − 10) = −36</div><p>負號表示往右增加 w，這段的誤差下降。</p></div><div class="card"><h3>某一點的導數</h3><p>把比較的間隔縮得越來越小，得到 w = 10 那一點的<strong>瞬間斜率</strong>，也就是導數。此例 L′(10) = <strong>−40</strong>。</p><p>導數是局部變化率；它不保證 w 真的增加 1 時，L 恰好減少 40。本例實際減少 36。</p></div></div>
+      <figure class="figure" style="margin-top:16px"><svg viewBox="0 0 800 380" role="img" aria-labelledby="curve-title curve-desc"><title id="curve-title">平方誤差與導數的曲線</title><desc id="curve-desc">平方誤差 L 等於二 w 減三十的平方。w 等於十時 L 為一百、導數負四十；w 等於十五時 L 為零。橘色切線表示 w 等於十的局部斜率。</desc><rect x="78" y="35" width="620" height="270" fill="#f8fbfb"/><g stroke="#dbe7e7"><path d="M78 305H698M78 237.5H698M78 170H698M78 102.5H698M78 35H698"/><path d="M78 35V305M233 35V305M388 35V305M543 35V305M698 35V305"/></g><path d="M78 305H698M78 305V35" stroke="#41616a" stroke-width="2"/><g fill="#536875" font-size="15"><text x="47" y="310">0</text><text x="38" y="242">40</text><text x="38" y="175">80</text><text x="28" y="107">120</text><text x="28" y="40">160</text><text x="72" y="330">8</text><text x="226" y="330">10</text><text x="381" y="330">12</text><text x="536" y="330">14</text><text x="691" y="330">16</text><text x="370" y="367">權重 w</text><text x="12" y="23">損失 L(w)</text></g><polyline points="155,62 233,136.25 310,197 388,244.25 465,278 543,298.25 621,305 698,298.25" fill="none" stroke="#087f78" stroke-width="4" stroke-linejoin="round"/><path d="M155 68.75L310 203.75" stroke="#f97316" stroke-width="3"/><circle cx="233" cy="136.25" r="8" fill="#f97316" stroke="#fff" stroke-width="3"/><circle cx="621" cy="305" r="7" fill="#087f78"/><text x="249" y="124" font-size="16" fill="#a84200" font-weight="700">w=10，L=100</text><text x="520" y="284" font-size="16" fill="#087f78">w=15，L=0</text><text x="316" y="77" font-size="16" fill="#a84200">切線斜率 −40</text></svg><figcaption>圖 2｜藍綠折線連接依公式算出的點；橘色切線表示 w = 10 當下的變化方向。</figcaption></figure>
+      <div class="card" style="margin-top:16px"><h3>導數從哪裡來？把兩點越靠越近</h3>
+        <p>先算「w 改變一段距離時，損失平均變多快」：<strong>平均斜率 = 損失的變化量 ÷ w 的變化量</strong>。從 w = 10 出發，令 h 表示 w 增加的一小段距離：</p>
+        <div class="formula">平均斜率 = [L(10+h) − L(10)] ÷ h</div>
+        <div class="table-wrap" style="margin-top:12px"><table><thead><tr><th>h</th><th>新的 w</th><th>新的損失 L(10+h)</th><th>平均斜率</th></tr></thead><tbody><tr><td>1</td><td>11</td><td>64</td><td>(64−100)/1 = −36</td></tr><tr><td>0.1</td><td>10.1</td><td>96.04</td><td>(96.04−100)/0.1 = −39.6</td></tr><tr><td>0.01</td><td>10.01</td><td>99.6004</td><td>(99.6004−100)/0.01 = −39.96</td></tr></tbody></table></div>
+        <p>h 越接近 0，平均斜率越接近 <strong>−40</strong>。這個「在 w = 10 當下的斜率」就是導數 L′(10)。正式寫法是 L′(10) = lim<sub>h→0</sub>[L(10+h)−L(10)]/h；<strong>h 是趨近 0，不是直接等於 0</strong>，否則會變成除以 0。</p>
+      </div>
+      <div class="grid" style="margin-top:16px"><div class="card"><h3>導數數值怎麼讀？</h3><p>在 w = 10，<strong>L(10) = 100</strong> 回答「目前損失多少」；<strong>L′(10) = −40</strong> 回答「w 從這裡小幅增加時，損失往哪裡變、變多快」。負號表示下降，絕對值 40 表示這個位置的局部斜率大小。</p></div><div class="card"><h3>導數不是下一步的答案</h3><p>−40 不是「損失已經減少 40」，也不是「應該把 w 加 40」。若 w 增加很小的 0.1，導數估計損失約變化 −40×0.1 = −4；實際變化是 −3.96。改多少 w，要在下一章搭配步長決定。</p></div></div>
+      <div class="mini orange" style="margin-top:16px"><strong>單位也要跟著讀：</strong>損失 L 的單位是 kWh²，w 的單位是「每一格氣溫刻度所增加的 kWh」。因此導數代表「損失對 w 的變化率」，不能把 −40 說成 −40 kWh 的用電量。</div>
+    </section>
+
+    <section class="section" id="rules">
+      <h2>3. 三個夠用的求導規則</h2>
+      <p>求導數可以理解為求「輸入改一點，輸出大約改多少」。先記住下列常用規則，配上具體例子：</p>
+      <div class="grid"><div class="card"><h3>常數的導數是 0</h3><div class="formula">d(70)/dw = 0</div><p>無論 w 怎麼變，70 都不變，因此對 w 的變化率是 0。</p></div><div class="card"><h3>一次式的導數是係數</h3><div class="formula">d(2w + 70)/dw = 2</div><p>w 每增加一點，2w + 70 增加約兩倍的量；對一次式而言這個斜率處處相同。</p></div><div class="card"><h3>平方的導數</h3><div class="formula">d(w²)/dw = 2w</div><p>更一般地，w<sup>n</sup> 的導數是 n·w<sup>n−1</sup>。本章主要用 n = 2。</p></div><div class="card"><h3>相加可以分開求導</h3><div class="formula">d(w² + 3w + 5)/dw = 2w + 3</div><p>依序對每一項求導再相加，常數 5 變成 0。</p></div></div>
+      <div class="mini orange" style="margin-top:16px"><strong>負導數、正導數與零：</strong>在可微的點，負值表示往右一點函數下降；正值表示上升；零表示當下切線平坦。導數為零並不單獨保證那裡是最低點。</div>
+    </section>
+
+    <section class="section" id="partial">
+      <h2>4. 偏導數：有兩個可調參數時</h2>
+      <p>若 w 和 b 都能調整，損失不再只依賴一個數。仍看第 3 天 x = 2、y = 100：</p>
+      <div class="formula">L(w, b) = (2w + b − 100)²</div>
+      <p><strong>偏導數</strong>的做法是：先只調整其中一個參數，把另一個暫時固定。∂L/∂w 表示「b 固定時，w 改一點，L 如何變」；∂L/∂b 表示「w 固定時，b 改一點，L 如何變」。</p>
+      <div class="grid"><div class="card"><h3>只改 w，固定 b = 70</h3><div class="formula">L(w,70) = (2w − 30)²</div><p>在 w = 10，∂L/∂w = <strong>−40</strong>。因為斜率為負，稍微增加 w，這筆損失會下降。</p></div><div class="card"><h3>只改 b，固定 w = 10</h3><div class="formula">L(10,b) = (b − 80)²</div><p>在 b = 70，∂L/∂b = 2(70−80) = <strong>−20</strong>。稍微增加 b，這筆損失也會下降。</p></div></div>
+      <div class="card" style="margin-top:16px"><h3>把「只改 w」拆成四步</h3>
+        <ol><li><strong>先固定其他數字。</strong>第 3 天 x = 2、實際 y = 100；固定 b = 70。因此預測值 ŷ = wx+b = 2w+70。</li>
+        <li><strong>寫出損失。</strong>平方誤差 L = (預測−實際)² = (2w+70−100)² = (2w−30)²。此時只有 w 會變。</li>
+        <li><strong>求變化率。</strong>展開得 L = 4w²−120w+900；逐項求導得 dL/dw = 8w−120。代入 w = 10，得到 80−120 = <strong>−40</strong>。因為 b 已固定，這也就是此處的 ∂L/∂w。</li>
+        <li><strong>用小幅調整檢查。</strong>w = 10 時，預測 90，損失 (90−100)² = 100；w = 10.1 時，預測 90.2，損失 (90.2−100)² = <strong>96.04</strong>。w 增加 0.1，損失確實下降 3.96。</li></ol>
+        <div class="mini orange"><strong>−40 的意思：</strong>它是 w = 10 當下的斜率。若 w 只增加 0.1，可用 −40×0.1 = −4 估計損失變化；實際是 −3.96。它不是「w 增加任意大小，損失都會持續下降」。在本例 w = 15 時損失已降到 0，再繼續增加反而上升。</div>
+      </div>
+      <div class="card" style="margin-top:16px"><h3>把「只改 b」也拆成四步</h3>
+        <ol><li><strong>先固定其他數字。</strong>第 3 天 x = 2、實際 y = 100；現在固定 w = 10。因此預測值 ŷ = wx+b = 10×2+b = 20+b。</li>
+        <li><strong>寫出損失。</strong>L = (預測−實際)² = (20+b−100)² = (b−80)²。此時只有 b 會變。</li>
+        <li><strong>求變化率。</strong>展開得 L = b²−160b+6400；逐項求導得 dL/db = 2b−160 = 2(b−80)。代入 b = 70，得到 <strong>−20</strong>。因為 w 已固定，這也就是此處的 ∂L/∂b。</li>
+        <li><strong>用小幅調整檢查。</strong>b = 70 時，預測 90，損失 100；b = 70.1 時，預測 90.1，損失 (90.1−100)² = <strong>98.01</strong>。b 增加 0.1，損失確實下降 1.99。</li></ol>
+        <div class="mini orange"><strong>−20 的意思：</strong>它是 b = 70 當下的斜率。若 b 只增加 0.1，可用 −20×0.1 = −2 估計損失變化；實際是 −1.99。b = 80 時，這筆損失降到 0；繼續增加 b，損失反而上升。</div>
+      </div>
+      <div class="card" style="margin-top:16px"><h3>為何括號裡的 80 會影響導數，展開後的 900 不會？</h3>
+        <p>要看<strong>整個項目是否還含有正在調整的變數</strong>。80 在 (b−80)² 裡，展開平方時會和 b 相乘，形成 −160b；這一項的導數不是 0。900 則是 (2w−30)² 展開後獨立的一項，完全不含 w，對 w 求導才是 0。</p>
+        <div class="grid"><div><div class="formula">(b−80)² = b² − 160b + 6400</div><p>對 b 求導：<strong>2b − 160 + 0</strong>。單獨的 6400 消失；80 的影響留在 −160b。</p></div><div><div class="formula">(2w−30)² = 4w² − 120w + 900</div><p>對 w 求導：<strong>8w − 120 + 0</strong>。單獨的 900 消失；括號裡 −30 的影響留在 −120w。</p></div></div>
+        <div class="mini orange"><strong>判斷訣竅：</strong>「常數的導數是 0」只適用於獨立、不含求導變數的那一整項；不能把平方括號裡的常數先刪掉。若先不展開，鏈鎖律也會得到相同答案：d[(b−80)²]/db = 2(b−80)×1。</div>
+      </div>
+      <p>同一個位置為何 ∂L/∂w = −40、∂L/∂b = −20？因為 x = 2，w 增加 0.1 會讓預測值增加 <strong>0.2</strong>；b 增加 0.1 只讓預測值增加 <strong>0.1</strong>。在此案例，w 對預測的局部影響是 b 的兩倍，所以相應的損失變化率也有兩倍差異。</p>
+      <figure class="figure" style="margin-top:16px"><svg viewBox="0 0 820 260" role="img" aria-labelledby="partial-title partial-desc"><title id="partial-title">偏導數一次只看一個參數</title><desc id="partial-desc">在 w 等於十、b 等於七十時，固定 b 而調整 w，偏導數為負四十；固定 w 而調整 b，偏導數為負二十。</desc><g font-size="18" text-anchor="middle"><rect x="20" y="56" width="220" height="138" rx="17" fill="#123d47"/><text x="130" y="103" fill="#fff">目前位置</text><text x="130" y="139" fill="#ffc28e" font-weight="700">w=10，b=70</text><rect x="320" y="20" width="220" height="96" rx="15" fill="#e8f5f2" stroke="#087f78"/><text x="430" y="60" fill="#19313d">固定 b，調 w</text><text x="430" y="90" fill="#a84200" font-weight="700">∂L/∂w = −40</text><rect x="320" y="140" width="220" height="96" rx="15" fill="#fff0df" stroke="#f97316"/><text x="430" y="180" fill="#19313d">固定 w，調 b</text><text x="430" y="210" fill="#a84200" font-weight="700">∂L/∂b = −20</text><text x="695" y="112" fill="#19313d">兩個方向</text><text x="695" y="145" fill="#19313d">分開觀察</text></g><path d="M245 99L300 69M245 151L300 189" stroke="#087f78" stroke-width="3"/><path d="M545 127H607" stroke="#f97316" stroke-width="3"/></svg><figcaption>圖 3｜「偏」表示只看某一個變數的方向，其他變數暫時固定；它不是「不完整的導數」。</figcaption></figure>
+    </section>
+
+    <section class="section" id="chain">
+      <h2>5. 鏈鎖律：一層變化接著一層變化</h2>
+      <p>損失 L 並不是直接把 w 平方：w 先影響預測 ŷ，預測再影響誤差 e，誤差最後被平方。這種「裡面變、外面跟著變」使用<strong>鏈鎖律</strong>。</p>
+      <div class="formula">w → ŷ = 2w + b → e = ŷ − 100 → L = e²</div>
+      <p>每一段的變化率是：∂ŷ/∂w = 2、∂e/∂ŷ = 1、dL/de = 2e。把沿途變化率相乘：</p>
+      <div class="formula">∂L/∂w = (dL/de) × (∂e/∂ŷ) × (∂ŷ/∂w) = 2e × 1 × 2</div>
+      <p>在 w = 10、b = 70 時，預測 ŷ = 90，e = 90−100 = −10，所以 ∂L/∂w = 2×(−10)×2 = <strong>−40</strong>。對 b 而言，∂ŷ/∂b = 1，故 ∂L/∂b = 2×(−10)×1 = <strong>−20</strong>。</p>
+      <figure class="figure"><svg viewBox="0 0 900 250" role="img" aria-labelledby="chain-title chain-desc"><title id="chain-title">鏈鎖律的四個步驟</title><desc id="chain-desc">w 影響預測值，預測值影響誤差，誤差影響平方損失；沿路的變化率二、一、二倍誤差相乘，得到對 w 的偏導數。</desc><defs><marker id="arr-ch" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6" fill="none" stroke="#087f78" stroke-width="2"/></marker></defs><g font-size="17" text-anchor="middle"><rect x="15" y="65" width="145" height="100" rx="15" fill="#e8f5f2" stroke="#087f78"/><text x="87" y="105" fill="#19313d">參數 w</text><text x="87" y="137" fill="#a84200">10</text><rect x="245" y="65" width="150" height="100" rx="15" fill="#e8f5f2" stroke="#087f78"/><text x="320" y="105" fill="#19313d">預測 ŷ</text><text x="320" y="137" fill="#a84200">90</text><rect x="480" y="65" width="150" height="100" rx="15" fill="#fff0df" stroke="#f97316"/><text x="555" y="105" fill="#19313d">誤差 e</text><text x="555" y="137" fill="#a84200">−10</text><rect x="715" y="65" width="170" height="100" rx="15" fill="#fff0df" stroke="#f97316"/><text x="800" y="105" fill="#19313d">平方損失 L</text><text x="800" y="137" fill="#a84200">100</text><text x="203" y="90" fill="#087f78">× 2</text><text x="438" y="90" fill="#087f78">× 1</text><text x="673" y="90" fill="#a84200">× 2e</text></g><g stroke="#087f78" stroke-width="3" marker-end="url(#arr-ch)"><path d="M168 120H232"/><path d="M403 120H467"/><path d="M638 120H702"/></g><text x="450" y="222" text-anchor="middle" fill="#a84200" font-size="18" font-weight="700">從右往左相乘：2e × 1 × 2 = −40</text></svg><figcaption>圖 4｜鏈鎖律把多層函數的變化串起來。圖中的「×」標示每段變化率，並不是將框內數值直接相乘。</figcaption></figure>
+      <div class="card" style="margin-top:16px"><h3>為什麼最後要把 2u 和 2 相乘？</h3>
+        <p>把 u = 2w+b−100 想成 w 和損失 L 之間的「中繼數字」。固定 b 後，<strong>w 增加 0.1，u 就增加 0.2</strong>，因為 u 裡有 2w。另一方面，在目前 u = −10 的位置，L = u² 對 u 的斜率是 2u = −20：u 若只增加很小的 0.2，L 會約減少 20×0.2 = 4。</p>
+        <div class="formula">w 增加 0.1 → u 增加 2×0.1 = 0.2 → L 約改變 (2u)×0.2</div>
+        <p>把 0.2 改寫成 2×0.1，就得到 L 約改變 <strong>(2u)×2×0.1</strong>。因此「每增加 1 單位 w，L 在此刻的變化率」是 <strong>(2u)×2</strong>。在 u = −10 時，它等於 −40。</p>
+        <p>用實際數字檢查：w 從 10 到 10.1，u 從 −10 到 −9.8；L 從 (−10)² = 100 變成 (−9.8)² = 96.04，實際下降 3.96，接近小幅變化估計的 4。</p>
+        <details><summary>想看完全不用鏈鎖律的代數驗算</summary><p>設 w 增加一小段 h，則 u 增加 2h。新舊損失之差是 (u+2h)²−u² = 4uh+4h²。除以 w 的變化量 h，得到 4u+4h；當 h 越來越接近 0，就得到 4u，也就是 2u×2。</p></details>
+      </div>
+      <div class="card" style="margin-top:16px"><h3>換一個例子：正方形邊長與面積</h3>
+        <p>假設一個設計參數 t 決定正方形的邊長 s = 2t+1（公尺），面積 A = s²。當 t = 1，邊長是 3 公尺，面積是 9 平方公尺。現在問：<strong>t 稍微增加時，面積增加得多快？</strong></p>
+        <figure class="figure"><svg viewBox="0 0 760 270" role="img" aria-labelledby="square-title square-desc"><title id="square-title">正方形邊長與面積變化示意</title><desc id="square-desc">參數 t 等於一時，邊長三公尺，面積九平方公尺；t 等於一點一時，邊長三點二公尺，面積十點二四平方公尺。</desc><rect x="110" y="54" width="138" height="138" fill="#e8f5f2" stroke="#087f78" stroke-width="3"/><rect x="470" y="48" width="148" height="148" fill="#fff0df" stroke="#f97316" stroke-width="3"/><g text-anchor="middle" font-size="18" fill="#19313d"><text x="179" y="35">t = 1</text><text x="179" y="125" fill="#087f78" font-weight="700">A = 9 m²</text><text x="544" y="35">t = 1.1</text><text x="544" y="125" fill="#a84200" font-weight="700">A = 10.24 m²</text><text x="179" y="225">邊長 3 m</text><text x="544" y="225">邊長 3.2 m</text><text x="360" y="126" fill="#a84200">→</text></g></svg><figcaption>圖 5｜t 增加 0.1，邊長增加 0.2，面積從 9 增加到 10.24 平方公尺。方形大小僅供示意。</figcaption></figure>
+        <p><strong>第一段：</strong>t 每增加 1，邊長 s 增加 2，所以 ds/dt = 2。<strong>第二段：</strong>面積 A = s² 對邊長 s 的導數是 dA/ds = 2s；在 s = 3 時是 6。兩段相乘，dA/dt = (dA/ds)×(ds/dt) = 6×2 = <strong>12</strong>。</p>
+        <p>t 增加 0.1 時，導數估計面積約增加 12×0.1 = 1.2；實際增加 10.24−9 = 1.24。也可以展開驗算：A(t) = (2t+1)² = 4t²+4t+1，直接求導得 8t+4，在 t = 1 時同樣是 <strong>12</strong>。</p>
+      </div>
+      <div class="mini orange" style="margin-top:16px"><strong>常見錯誤：</strong>對 w 求偏導時（b 固定），若只對外層平方求導，寫成 2(2w+b−100)，就漏掉「裡面也會隨 w 改變」這一步。令 u = 2w+b−100，則 L = u²；外層變化率是 2u，內層對 w 的變化率是 2，所以 ∂L/∂w = 2u×2 = <strong>4(2w+b−100)</strong>。在 w = 10、b = 70，正確結果是 −40；漏乘 2 會得到 −20。</div>
+    </section>
+
+    <section class="section" id="ml">
+      <h2>6. 章末連結：機器學習為何需要導數</h2>
+      <p>在機器學習中，模型有可調參數，損失函數衡量預測與答案的差距。<strong>導數或偏導數告訴我們：在目前位置，某個參數稍微變動時，損失會往哪個方向變。</strong></p>
+      <div class="grid"><div class="card"><h3>單筆資料</h3><p>第 3 天在 w = 10、b = 70 時，平方損失是 100 kWh²；∂L/∂w = −40、∂L/∂b = −20。兩個負號表示分別小幅增加 w 或 b，這筆損失會下降。</p></div><div class="card"><h3>多筆資料</h3><p>若要照顧三天資料，就先把每筆平方誤差加總平均，再對這個<strong>平均損失</strong>求導。不能只看第 3 天，就斷定整體模型應如何調整。</p><div class="formula">平均損失 = (1/n)Σ(ŷᵢ − yᵢ)²</div></div></div>
+      <div class="card" style="margin-top:16px"><h3>計算導數，究竟是為了什麼？</h3>
+        <p>訓練模型時，我們要找到讓損失較小的參數。只算損失，能知道目前「錯多少」；計算損失對參數的導數，才知道在<strong>目前位置附近</strong>，參數稍微改變後損失會往哪個方向變。這讓調整有依據。</p>
+        <div class="table-wrap"><table><thead><tr><th>算出的量</th><th>它回答的問題</th><th>此例在 w = 10</th></tr></thead><tbody><tr><td>預測值 ŷ</td><td>模型猜多少用電？</td><td>第 3 天：90 kWh</td></tr><tr><td>損失 L</td><td>這次猜得差多少？</td><td>第 3 天：100 kWh²</td></tr><tr><td>導數 L′(w)</td><td>小幅改 w，損失往哪個方向、以多快的局部速度變？</td><td>−40：小幅增加 w，這筆損失下降</td></tr></tbody></table></div>
+        <p>導數的<strong>正負</strong>告訴方向；<strong>大小</strong>描述此位置的局部敏感程度，但數值也受參數單位與資料尺度影響。導數等於 0 表示目前斜率平坦，單靠這一點不能判斷一定是最低點。導數本身也不決定要改多大一步。</p>
+      </div>
+      <div class="card" style="margin-top:16px"><h3>真正訓練時，要看整批資料的損失</h3>
+        <p>固定 b = 70，三天的 x 是 0、1、2，實際用電是 70、80、100。用同一個 w 預測三天，平均平方損失為：</p>
+        <div class="formula">J(w) = [(70−70)² + (w+70−80)² + (2w+70−100)²] / 3</div>
+        <p>在 w = 10，前兩天誤差為 0，第三天誤差為 −10，所以 J(10) = 100/3 ≈ <strong>33.33 kWh²</strong>。對三筆一起求導：</p>
+        <div class="formula">J′(w) = [0 + 2(w−10) + 4(2w−30)] / 3</div>
+        <p>代入 w = 10，J′(10) = <strong>−40/3 ≈ −13.33</strong>。它描述的是<strong>這三天平均損失</strong>在目前位置的局部變化；第 3 天單筆的 −40，描述的是另一個對象。機器學習會依所選的訓練資料與損失函數來計算導數，之後才決定如何更新參數。</p>
+      </div>
+      <div class="mini" style="margin-top:16px"><strong>梯度</strong>是把各個偏導數依順序排在一起，例如 (∂L/∂w, ∂L/∂b)。本章重點是讀懂與計算它們；下一章才會用梯度實際更新參數。</div>
+    </section>
+
+    <section class="section" id="practice">
+      <h2>7. 自我檢核：先作答，再展開解答</h2>
+      <p>請先紙筆作答。題 1–6 是原有練習；新增題 7–12，檢核導數從何而來、數值代表什麼，以及它在機器學習中的用途。</p>
+      <div class="q"><h3>題 1｜基本求導</h3><p>求 F(w) = w² + 3w + 5 的導數 F′(w)，再算 F′(2)。</p></div>
+      <div class="q"><h3>題 2｜斜率判讀</h3><p>對 L(w) = (w−3)²，求 L′(w) 與 L′(1)。在 w = 1 附近，稍微增加 w，L 會上升還是下降？</p></div>
+      <div class="q"><h3>題 3｜鏈鎖律</h3><p>求 G(w) = (2w−7)² 的導數 G′(w)，並計算 G′(2)。請指出「外層」與「內層」的變化率。</p></div>
+      <div class="q"><h3>題 4｜偏導數</h3><p>設 L(w,b) = (2w+b−8)²。求 ∂L/∂w、∂L/∂b，並在 w = 2、b = 1 時計算兩個值。</p></div>
+      <div class="q"><h3>題 5｜案例應用</h3><p>本章第 3 天 x = 2、y = 100；模型 ŷ = wx+b，w = 10、b = 70。求預測值、平方誤差、∂L/∂w 與 ∂L/∂b，並解釋兩個偏導數的負號。</p></div>
+      <div class="q"><h3>題 6｜觀念判斷</h3><p>「某一筆資料的 ∂L/∂w < 0，所以增加 w 一定能讓所有資料的平均損失下降。」這句話對嗎？為什麼？</p></div>
+      <div class="q"><h3>題 7｜從兩點斜率接近導數</h3><p>設 F(x) = x²。從 x = 3 到 x = 3.1，平均斜率是多少？F′(3) 又是多少？為何兩者很接近卻不完全相同？</p></div>
+      <div class="q"><h3>題 8｜用數字讀懂 −40</h3><p>已知 L(10) = 100、L(10.1) = 96.04。請算這段的平均斜率。它和 L′(10) = −40 有什麼關係？−40 是否表示損失已經減少 40？</p></div>
+      <div class="q"><h3>題 9｜正、負與零</h3><p>設 Q(w) = (w−15)²，導數 Q′(w) = 2(w−15)。分別計算 w = 10、15、17 時的導數，說明各點往右小幅移動時，Q 會如何變。</p></div>
+      <div class="q"><h3>題 10｜局部估計</h3><p>在 w = 10，L′(10) = −40。若 w 小幅增加 0.05，估計 L 會變化多少？若 L(10) = 100，估計新損失是多少？再用 L(w) = (2w−30)² 算出實際值。</p></div>
+      <div class="q"><h3>題 11｜為何模型訓練需要導數</h3><p>「損失 L = 100」和「導數 L′(w) = −40」分別回答什麼問題？若要決定下一步往哪個方向小幅調整 w，哪個數值更直接有用？導數能否單獨告訴你應該改多少 w？</p></div>
+      <div class="q"><h3>題 12｜單筆與三筆資料</h3><p>固定 b = 70；三天 x = 0、1、2，實際 y = 70、80、100。當 w = 10 時，三筆預測和平方誤差各是多少？平均平方損失 J(10) 是多少？已知三筆損失對 w 的導數分別為 0、0、−40，求 J′(10)。</p></div>
+      <div class="answer"><h3>逐步解答</h3>
+        <details><summary>題 1 解答</summary><p>w² 求導得 2w；3w 求導得 3；常數 5 求導得 0。所以 F′(w) = <strong>2w+3</strong>，F′(2) = 2×2+3 = <strong>7</strong>。</p></details>
+        <details><summary>題 2 解答</summary><p>L′(w) = <strong>2(w−3)</strong>。在 w = 1，L′(1) = 2×(−2) = <strong>−4</strong>。導數為負，表示在 w = 1 附近稍微增加 w，L 會下降。</p></details>
+        <details><summary>題 3 解答</summary><p>外層是「平方」，對內層數值 u 求導得 2u；內層 u = 2w−7，對 w 求導得 2。因此 G′(w) = 2(2w−7)×2 = <strong>4(2w−7)</strong>。G′(2) = 4×(−3) = <strong>−12</strong>。</p></details>
+        <details><summary>題 4 解答</summary><p>令 e = 2w+b−8。對 w 求偏導時 b 固定，∂e/∂w = 2，所以 ∂L/∂w = 2e×2 = <strong>4(2w+b−8)</strong>。對 b 求偏導時 w 固定，∂e/∂b = 1，所以 ∂L/∂b = <strong>2(2w+b−8)</strong>。代入 (w,b)=(2,1)，e=4+1−8=−3，兩者依序為 <strong>−12、−6</strong>。</p></details>
+        <details><summary>題 5 解答</summary><p>ŷ = 10×2+70 = <strong>90 kWh</strong>；e = 90−100 = −10 kWh；L = e² = <strong>100 kWh²</strong>。∂L/∂w = 2e×x = 2×(−10)×2 = <strong>−40</strong>；∂L/∂b = 2e×1 = <strong>−20</strong>。各自的負號表示在目前位置、另一參數固定時，稍微增加該參數會使這一筆損失下降。</p></details>
+        <details><summary>題 6 解答</summary><p><strong>不對。</strong>這個負導數只描述某一筆資料、目前位置附近的變化。其他資料可能有不同的誤差方向；要判斷整體趨勢，應對所有指定資料的平均損失求導。即使平均損失導數為負，結論也首先是「小幅增加時的局部趨勢」，不能保證任意大幅增加都會下降。</p></details>
+        <details><summary>題 7 解答</summary><p>F(3) = 9，F(3.1) = 9.61；平均斜率是 (9.61−9)/(3.1−3) = <strong>6.1</strong>。F′(x) = 2x，所以 F′(3) = <strong>6</strong>。6.1 是 3 到 3.1 整段的平均斜率；6 是 x = 3 當下的斜率。把距離縮得更小，平均斜率會更接近 6。</p></details>
+        <details><summary>題 8 解答</summary><p>平均斜率 = (96.04−100)/(10.1−10) = −3.96/0.1 = <strong>−39.6</strong>。它接近 w = 10 的瞬間斜率 −40；兩點更靠近時會更接近。−40 是局部變化率，<strong>不代表損失已減少 40</strong>。此處實際減少 3.96。</p></details>
+        <details><summary>題 9 解答</summary><p>Q′(10) = 2(10−15) = <strong>−10</strong>，往右小幅移動時 Q 下降。Q′(15) = <strong>0</strong>，當下斜率平坦；對這個平方函數，這裡也是最低點。Q′(17) = 2(17−15) = <strong>4</strong>，往右小幅移動時 Q 上升。導數為零是否是最低點，要結合函數形狀判斷。</p></details>
+        <details><summary>題 10 解答</summary><p>導數估計的變化量是 −40×0.05 = <strong>−2</strong>，所以估計新損失約 100−2 = <strong>98</strong>。實際 w = 10.05 時，L = (2×10.05−30)² = (−9.9)² = <strong>98.01</strong>。導數給局部近似，差 0.01 來自函數的彎曲。</p></details>
+        <details><summary>題 11 解答</summary><p>L = 100 告訴我們<strong>目前損失多大</strong>；L′(w) = −40 告訴我們在目前位置，w 小幅增加時損失傾向下降，以及局部斜率大小。因此若只問小幅調整的方向，導數更直接有用。導數<strong>不能單獨決定步長</strong>；下一章會加入學習率，也要注意整體資料的損失。</p></details>
+        <details><summary>題 12 解答</summary><p>w = 10、b = 70 時，三筆預測是 70、80、90 kWh，平方誤差是 0、0、100 kWh²。平均損失 J(10) = (0+0+100)/3 = <strong>100/3 ≈ 33.33 kWh²</strong>。平均損失的導數是三筆導數的平均，所以 J′(10) = (0+0−40)/3 = <strong>−40/3 ≈ −13.33</strong>。它和第三天單筆的 −40 描述不同對象。</p></details>
+      </div>
+      <div class="mini" style="margin-top:18px"><strong>進入第 4 章前：</strong>能不看答案完成題 1–4、7–10，並用自己的話解釋題 5、6、11、12：導數值代表什麼、為何要對整批資料的損失求導。若有卡住的題目，告訴我題號與你的想法，我會協助釐清並記在下方。</div>
+    </section>
+
+    <section class="section" id="record"><h2>8. 我的疑問與錯誤紀錄</h2><p>此區只記錄實際學習互動。你提出不清楚的概念或回答練習題時，我會把當時的問題、想法與修正寫回本檔，方便日後複習。</p><div class="table-wrap record"><table><thead><tr><th>日期與題目</th><th>當時的提問或答案</th><th>卡住的觀念</th><th>修正說明</th><th>複習狀態</th></tr></thead><tbody><!-- 實際互動後在此新增紀錄；不預填 -->
+      <tr><td>2026-12-26｜固定 b、只改 w</td><td>「這個說明看不懂，幫我仔細說明」（指 ∂L/∂w = −40 及負斜率的說明）</td><td>固定 b 後的損失函數、偏導數 −40 的來源，以及負號代表的局部變化</td><td>已補上「預測 → 損失 → 求導 → 小幅調整驗算」四步；w 從 10 增至 10.1 時，損失從 100 降至 96.04。</td><td>已理解（使用者回報）</td></tr>
+      <tr><td>2026-12-26｜固定 w、只改 b</td><td>「這部分要怎麼解釋？」（指 ∂L/∂b = −20 及負斜率的說明）</td><td>固定 w 後的損失函數、偏導數 −20 的來源，以及與調整 w 的差別</td><td>已補上四步說明；b 從 70 增至 70.1 時，損失從 100 降至 98.01，並比較兩個參數對預測值的影響。</td><td>已補充說明，待確認是否理解</td></tr>
+      <tr><td>2026-12-26｜平方內外的常數</td><td>「為何這裡的常數 80 要列入導數計算？前一個範例 +900 就不需要？」</td><td>括號內的常數在展開後會與變數形成交叉項；獨立常數項的導數才是 0</td><td>已在本節加入兩式並排展開：80 的影響留在 −160b，−30 的影響留在 −120w；獨立的 6400 與 900 導數均為 0。</td><td>已補充說明，待確認是否理解</td></tr>
+      <tr><td>2026-12-26｜鏈鎖律的常見錯誤</td><td>「這句話要表達的意思是什麼？」（指原句「把 (2w+b−100)² 直接當成 w² 求導」）</td><td>對 w 求偏導時，除了外層平方，還要乘上內層 2w+b−100 對 w 的變化率 2</td><td>已將原句改寫為 u = 2w+b−100 的兩層計算，並對照正確 −40 與漏乘 2 所得的 −20。</td><td>原說明仍不清楚，已再補充</td></tr>
+      <tr><td>2026-12-26｜為何是 2u×2</td><td>「這句話還是不清楚，可以再說明一下為何最後對 w 導數是 2u×2？」</td><td>從 w 的小幅變化經過 u，傳到 L 時，兩段變化率為何要相乘</td><td>已加入 w 增加 0.1、u 增加 0.2、L 約下降 4 的數字解釋，另附用 h 展開平方的代數驗算。</td><td>已補充說明，待確認是否理解</td></tr>
+      <tr><td>2026-12-26｜鏈鎖律的另一個例子</td><td>「你可以再舉另一個範例來說明導數計算？」</td><td>希望以用電損失以外的情境理解兩段變化率相乘</td><td>已加入正方形邊長 s = 2t+1、面積 A = s² 的圖解、數值驗算及展開求導。</td><td>已補充說明，待確認是否理解</td></tr>
+      <tr><td>2026-12-28｜導數原理與模型訓練</td><td>想更了解第三章的導數原理、它和機器學習的關聯、為何要計算導數，以及計算結果代表什麼；並希望增加練習題。使用者已澄清並非只針對圖 2。</td><td>平均斜率如何逼近當下斜率；損失值與導數值的不同；單筆與整批資料的導數用途</td><td>已補上 h 逐步縮小的數值表、導數意義與訓練流程、三筆資料平均損失示例，並新增題 7–12 與逐步解答。</td><td>已補充教材，待學習檢核</td></tr></tbody></table></div><p class="muted">這些是概念提問，目前沒有練習題錯誤紀錄。</p></section>
+    <footer class="footer">第 3 章完 · 下一章：最佳化與凸性。本文資料與圖均為教學示例；可離線開啟。</footer>
+  </main>
+</body>
+</html>
