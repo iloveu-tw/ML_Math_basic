@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 4 章｜最佳化與凸性</title>
+  <style>
+    :root{color-scheme:light;--ink:#19313d;--muted:#536875;--paper:#f4f8f8;--card:#fff;--line:#d9e5e7;--teal:#087f78;--navy:#123d47;--soft:#e8f5f2;--orange:#f97316;--orange-ink:#a84200;--orange-soft:#fff0df}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif}a{color:#086d69}strong{color:var(--orange-ink);background:linear-gradient(transparent 58%,var(--orange-soft) 58%)}p{margin:8px 0 16px}h1,h2,h3{line-height:1.35}h1{font-size:clamp(2.1rem,4vw,3.4rem);margin:10px 0}h2{font-size:1.65rem;margin:0 0 16px}h3{font-size:1.16rem;margin:0 0 8px}.hero{background:linear-gradient(130deg,#123d47,#126c71);color:#fff;padding:52px max(24px,calc((100vw - 1080px)/2)) 54px}.hero p{color:#e1f1ef;max-width:790px}.eyebrow{color:#9fe7de;font-weight:800;letter-spacing:.14em;font-size:.8rem}.pill{display:inline-block;border:1px solid #93d2cb;border-radius:999px;padding:2px 12px;font-size:.8rem;margin-right:8px;color:#e4f4f1}.shell{max-width:1128px;margin:auto;padding:28px 24px 80px}.nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 28px}.nav a{background:#fff;border:1px solid var(--line);padding:6px 12px;border-radius:999px;text-decoration:none;font-size:.88rem}.section{margin:0 0 44px}.section>p:first-of-type{max-width:880px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 4px 16px #173d4710}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.mini{background:var(--soft);border-left:4px solid var(--teal);padding:15px 18px;border-radius:0 10px 10px 0}.orange{background:var(--orange-soft);border-left-color:var(--orange)}.formula{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:1.04rem;background:#eef4f5;border:1px solid var(--line);padding:12px 15px;border-radius:10px;overflow:auto;white-space:nowrap}.hot{color:var(--orange-ink);font-weight:800}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;background:#fff;min-width:580px}th,td{text-align:left;vertical-align:top;padding:10px 14px;border-bottom:1px solid var(--line)}th{background:#eaf3f1}tr:last-child td{border-bottom:0}.figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}.figure svg{width:100%;height:auto;display:block}.figure figcaption{font-size:.9rem;color:var(--muted);padding:6px 8px}.q{background:#fff;border:1px solid var(--line);border-radius:13px;padding:18px 20px;margin:12px 0}.q h3{color:var(--navy)}.answer{margin-top:14px}.answer details{background:#fff;border:1px solid var(--line);border-radius:12px;margin:10px 0;padding:12px 16px}.answer summary{cursor:pointer;font-weight:800;color:#0a6d67}.answer p{margin:9px 0}.muted{color:var(--muted)}ul,ol{padding-left:1.4em}li{margin:5px 0}.record{min-height:100px}.footer{border-top:1px solid var(--line);padding:18px 0;color:var(--muted);font-size:.88rem}@media(max-width:720px){.hero{padding:38px 24px}.grid{grid-template-columns:1fr}.card{padding:18px}.shell{padding:22px 16px 60px}}
+  </style>
+</head>
+<body>
+  <header class="hero"><div class="eyebrow">機器學習數學基礎 · 第 4 章</div><h1>最佳化與凸性：怎樣把誤差降下來？</h1><p>第三章的導數告訴我們「附近往哪邊走」。這一章把方向變成實際調整，觀察步長太大會發生什麼事，再用圖形理解為何某些損失比較容易找到最低點。</p><span class="pill">起點：第 3 章的導數與偏導數</span><span class="pill">建議：分兩次，每次約 60–90 分鐘</span></header>
+  <main class="shell">
+    <nav class="nav" aria-label="本章目錄"><a href="../機器學習數學基礎_課前複習路徑.html">返回總綱</a><a href="03_導數與偏導數.html">回第三章</a><a href="#case">案例</a><a href="#gd">梯度下降</a><a href="#rate">學習率</a><a href="#two">兩個參數</a><a href="#data">整批與隨機</a><a href="#convex">凸性</a><a href="#reg">正則化</a><a href="#ml">機器學習連結</a><a href="#practice">練習</a><a href="#record">學習紀錄</a></nav>
+
+    <section class="section" id="case">
+      <h2>1. 問題：預測少了 10 kWh，下一步要怎麼改？</h2>
+      <p>沿用第三章的<strong>教學示例資料</strong>。第 3 天比 20°C 高兩個 5°C 刻度，所以 x = 2；實際用電 y = 100 kWh。模型是 ŷ = wx+b。現在 w = 10、b = 70，因此預測 ŷ = 90 kWh。</p>
+      <div class="grid"><div class="card"><h3>目前錯多少？</h3><div class="formula">L(w,b) = (2w+b−100)²</div><p>在 (w,b) = (10,70)，誤差是 90−100 = −10 kWh，平方損失是 <strong>100 kWh²</strong>。L 越小，代表這筆資料的預測誤差平方越小。</p></div><div class="card"><h3>往哪個方向？</h3><div class="formula">∂L/∂w = −40；∂L/∂b = −20</div><p>兩個數是<strong>目前位置附近的變化率</strong>。負號表示各自小幅增加 w 或 b 時，這筆損失傾向下降；它們沒有直接說「要增加 40 或 20」。</p></div></div>
+      <div class="mini orange" style="margin-top:16px"><strong>這章的新問題：</strong>既然方向已知，要走多大一步？走完如何檢查損失是否真的變小？</div>
+    </section>
+
+    <section class="section" id="gd">
+      <h2>2. 梯度下降：沿著局部下坡方向走一步</h2>
+      <p>先固定 b = 70，只調整 w。此時 L(w) = (2w−30)²，導數 L′(w) = 4(2w−30) = 8w−120。在 w = 10，L′(10) = −40。</p>
+      <div class="formula">新 w = 舊 w − 學習率 η × 目前導數 L′(舊 w)</div>
+      <p>η 讀作「eta」，是人先選的<strong>學習率</strong>，控制每一步的大小。式中的減號讓我們朝導數所指的上坡方向反過來走：導數為負時，新 w 會增加；導數為正時，新 w 會減少。</p>
+      <div class="card"><h3>手算第 1 步：η = 0.05</h3><ol><li>起點 w₀ = 10，損失 L(10) = (20−30)² = 100。</li><li>起點導數 L′(10) = 8×10−120 = −40。</li><li>更新：w₁ = 10−0.05×(−40) = <strong>12</strong>。</li><li>重新計算損失：L(12) = (24−30)² = <strong>36</strong>。這一步確實讓這筆損失從 100 降到 36。</li></ol><div class="mini orange"><strong>別把導數當成步長：</strong>−40 是局部斜率；實際走了多少由 η×導數決定，這裡是 +2 個 w 單位。</div></div>
+      <figure class="figure" style="margin-top:16px"><svg viewBox="0 0 860 315" role="img" aria-labelledby="gd-t gd-d"><title id="gd-t">梯度下降從 w 等於十走向十二，再靠近十五</title><desc id="gd-d">平方損失曲線的最低點在 w 等於十五。初始 w 等於十，損失一百；使用學習率零點零五更新到 w 等於十二，損失三十六。</desc><defs><marker id="a1" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6" fill="none" stroke="#f97316" stroke-width="2"/></marker></defs><rect x="75" y="25" width="700" height="236" fill="#f8fbfb"/><path d="M75 260H775M75 260V25" stroke="#49636a" stroke-width="2"/><g stroke="#dce7e7"><path d="M75 209H775M75 158H775M75 107H775M75 56H775"/></g><polyline points="150,56 210,125 270,181 330,222 390,249 450,260 510,249 570,222 630,181 690,125" fill="none" stroke="#087f78" stroke-width="4" stroke-linejoin="round"/><circle cx="150" cy="56" r="8" fill="#f97316"/><circle cx="270" cy="181" r="8" fill="#f97316"/><circle cx="450" cy="260" r="7" fill="#087f78"/><path d="M159 70Q206 112 260 169" fill="none" stroke="#f97316" stroke-width="3" marker-end="url(#a1)"/><g font-size="16" fill="#19313d"><text x="120" y="43">w=10</text><text x="115" y="83">L=100</text><text x="275" y="176">w=12，L=36</text><text x="435" y="286">w=15，L=0</text><text x="102" y="287">10</text><text x="258" y="287">12</text><text x="438" y="287">15</text><text x="650" y="287">權重 w</text><text x="18" y="25">損失 L</text><text x="175" y="118" fill="#a84200" font-weight="700">更新一步</text></g></svg><figcaption>圖 1｜橘色箭頭是一次更新。圖上只標出幾個位置；真正的損失依公式計算。</figcaption></figure>
+      <div class="card" style="margin-top:16px"><h3>再走第 2 步：每一步都要重算導數</h3><p>到 w₁ = 12 後，舊的 −40 已不適用。此時 L′(12) = 8×12−120 = <strong>−24</strong>；因此 w₂ = 12−0.05×(−24) = <strong>13.2</strong>。L(13.2) = (26.4−30)² = <strong>12.96</strong>。靠近最低點 w = 15 時，斜率的絕對值變小，這個固定學習率的一步也跟著變小。</p></div>
+    </section>
+
+    <section class="section" id="rate">
+      <h2>3. 學習率：走太大步，可能越走越高</h2>
+      <p>從同一個 w = 10、導數 −40 出發，改變 η。最低點在 w = 15；一次更新的損失要重新代入公式，不能只靠「導數是負的」就判定一定下降。</p>
+      <div class="table-wrap"><table><thead><tr><th>學習率 η</th><th>一步後的 w = 10+40η</th><th>新的 L(w)</th><th>觀察</th></tr></thead><tbody><tr><td>0.01</td><td>10.4</td><td>(20.8−30)² = 84.64</td><td>下降，但步子較小</td></tr><tr><td>0.05</td><td>12</td><td>(24−30)² = 36</td><td>下降</td></tr><tr><td>0.30</td><td>22</td><td>(44−30)² = 196</td><td>越過谷底，反而比起點高</td></tr></tbody></table></div>
+      <figure class="figure" style="margin-top:16px"><svg viewBox="0 0 850 300" role="img" aria-labelledby="rate-t rate-d"><title id="rate-t">不同學習率在同一損失曲線上的落點</title><desc id="rate-d">由 w 等於十起步，小學習率落在十點四，中等學習率落在十二，過大的學習率落在二十二，越過 w 等於十五的最低點。</desc><path d="M65 250H790M65 250V30" stroke="#49636a" stroke-width="2"/><path d="M108 93Q220 225 370 250Q520 225 747 38" fill="none" stroke="#087f78" stroke-width="4"/><path d="M108 253V80M136 253V112M226 253V207M370 253V238M747 253V38" stroke="#ccdfe0" stroke-dasharray="5 5"/><g fill="#f97316"><circle cx="108" cy="93" r="7"/><circle cx="136" cy="125" r="7"/><circle cx="226" cy="207" r="7"/><circle cx="747" cy="38" r="7"/></g><circle cx="370" cy="250" r="7" fill="#087f78"/><g font-size="16" fill="#19313d"><text x="70" y="66">起點 10</text><text x="118" y="114">10.4</text><text x="198" y="194">12</text><text x="350" y="282">最低 15</text><text x="688" y="28">過大：22</text><text x="690" y="281">權重 w</text><text x="13" y="28">損失 L</text></g></svg><figcaption>圖 2｜示意圖：學習率是「用導數決定一步走多遠」；是否下降仍須計算新位置的損失。</figcaption></figure>
+      <div class="mini orange" style="margin-top:16px"><strong>局部方向不等於遠處保證：</strong>在 w = 10，增加一點 w 會降低損失；增加到 w = 22 已跨過最低點，損失反而更大。實際模型常用驗證與調整策略選學習率，不能只憑一筆資料的下降就認定整體設定最好。</div>
+    </section>
+
+    <section class="section" id="two">
+      <h2>4. 兩個參數一起調：梯度是一組方向</h2>
+      <p>現在解除 b = 70 的限制，讓 w 和 b 都能更新。第三章已算出在 (w,b)=(10,70) 時，<strong>梯度</strong> ∇L = (∂L/∂w, ∂L/∂b) = (−40, −20)。符號 ∇L 讀作「L 的梯度」。順序是先 w，後 b。</p>
+      <div class="formula">(新 w, 新 b) = (舊 w, 舊 b) − η × (∂L/∂w, ∂L/∂b)</div>
+      <div class="card"><h3>同時更新一次：η = 0.01</h3><div class="grid"><div><p>w：10−0.01×(−40) = <strong>10.4</strong><br>b：70−0.01×(−20) = <strong>70.2</strong></p></div><div><p>新預測：2×10.4+70.2 = <strong>91 kWh</strong><br>新損失：(91−100)² = <strong>81 kWh²</strong></p></div></div><p>這裡是在同一個舊位置算出兩個偏導數後，再一起更新。下一步才在新位置重算兩個偏導數。</p></div>
+      <figure class="figure" style="margin-top:16px"><svg viewBox="0 0 760 315" role="img" aria-labelledby="two-t two-d"><title id="two-t">二維參數平面上的梯度下降</title><desc id="two-d">橫軸是 w，縱軸是 b。橘色箭頭從十、七十移動到十點四、七十點二。藍綠色等損失曲線表示單筆資料的多組參數可能得到同樣預測。</desc><defs><marker id="a2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6" fill="none" stroke="#f97316" stroke-width="2"/></marker></defs><path d="M80 265H690M80 265V35" stroke="#49636a" stroke-width="2"/><path d="M105 48L500 265M185 42L585 265M270 40L670 265" stroke="#b4d9d5" stroke-width="3"/><circle cx="300" cy="185" r="8" fill="#f97316"/><circle cx="405" cy="150" r="8" fill="#f97316"/><path d="M312 181L392 155" stroke="#f97316" stroke-width="4" marker-end="url(#a2)"/><g font-size="17" fill="#19313d"><text x="228" y="208">舊 (10, 70)</text><text x="410" y="144">新 (10.4, 70.2)</text><text x="540" y="294">w 方向</text><text x="20" y="35">b 方向</text><text x="510" y="66" fill="#087f78">等損失線示意</text></g></svg><figcaption>圖 3｜圖示只表示「在 w、b 平面一起移動」；座標位置與等損失線為示意，精確更新量以上方計算為準。</figcaption></figure>
+      <div class="mini orange" style="margin-top:16px"><strong>留意：</strong>只用第 3 天這一筆，滿足 2w+b=100 的參數組合不只一組。例如 (15,70) 與 (10,80) 都讓這筆損失為 0。真正訓練要看多筆資料，不能把這筆的最低損失當成整體模型已學好。</div>
+    </section>
+
+    <section class="section" id="data">
+      <h2>5. 整批與隨機梯度下降：用哪些資料算這一步？</h2>
+      <p>回到三天資料，固定 b = 70，只更新 w。三天的 x = 0、1、2；實際 y = 70、80、100。先對每一天各算平方誤差，再取平均，得到<strong>整批平均損失</strong>：</p>
+      <div class="formula">J(w) = [0 + (w−10)² + (2w−30)²] / 3</div>
+      <p>在 w = 10，三天的損失是 0、0、100，平均 J(10)=100/3≈33.33 kWh²；三筆導數是 0、0、−40，所以 J′(10)=−40/3≈−13.33。這和第 3 天單筆的 −40 <strong>不是同一個導數</strong>。</p>
+      <figure class="figure"><svg viewBox="0 0 850 265" role="img" aria-labelledby="data-t data-d"><title id="data-t">三筆資料計算整批與單筆梯度</title><desc id="data-d">三天資料在 w 等於十時各自的損失導數是零、零與負四十。整批將三個導數取平均得到負四十除以三；隨機梯度下降一次只使用其中一筆。</desc><g font-size="18" text-anchor="middle"><rect x="18" y="52" width="205" height="118" rx="15" fill="#e8f5f2" stroke="#087f78"/><text x="120" y="91" fill="#19313d">第 1 天</text><text x="120" y="132" fill="#a84200">導數 0</text><rect x="240" y="52" width="205" height="118" rx="15" fill="#e8f5f2" stroke="#087f78"/><text x="342" y="91" fill="#19313d">第 2 天</text><text x="342" y="132" fill="#a84200">導數 0</text><rect x="462" y="52" width="205" height="118" rx="15" fill="#fff0df" stroke="#f97316"/><text x="564" y="91" fill="#19313d">第 3 天</text><text x="564" y="132" fill="#a84200">導數 −40</text><rect x="690" y="52" width="144" height="118" rx="15" fill="#123d47"/><text x="762" y="91" fill="#fff">整批平均</text><text x="762" y="132" fill="#ffc28e">−40/3</text><text x="425" y="225" fill="#536875" font-size="16">SGD 一步只取一筆；整批一步使用全部三筆</text></g></svg><figcaption>圖 4｜選用的資料不同，這一步的導數也可能不同。</figcaption></figure>
+      <div class="table-wrap" style="margin-top:16px"><table><thead><tr><th>做法</th><th>這一步用哪些資料</th><th>在 w=10 的導數</th><th>η=0.03 後的新 w</th></tr></thead><tbody><tr><td>整批梯度下降</td><td>三天的平均損失</td><td>−40/3</td><td>10−0.03×(−40/3)=<strong>10.4</strong></td></tr><tr><td>隨機梯度下降（SGD）</td><td>只抽到第 1 天</td><td>0</td><td><strong>10</strong>，這一步不動</td></tr><tr><td>隨機梯度下降（SGD）</td><td>只抽到第 3 天</td><td>−40</td><td>10−0.03×(−40)=<strong>11.2</strong></td></tr></tbody></table></div>
+      <p>SGD 每次依一筆資料更新，因此各步方向會隨抽到的資料改變；<strong>小批次</strong>則每次取幾筆的平均，介於單筆與全部資料之間。一次沒動不代表訓練結束；下一次抽到別筆，導數可能不同。</p>
+    </section>
+
+    <section class="section" id="convex">
+      <h2>6. 凸性：為何「碗形」問題較容易找最低點？</h2>
+      <p>固定 b=70 的單筆損失 L(w)=(2w−30)²，畫起來像一個向上的碗。它在 w=15 時等於 0，其他位置都大於 0，因此 <strong>w=15 是這個單筆問題的全域最低點</strong>。</p>
+      <div class="grid"><div class="card"><h3>局部最低與全域最低</h3><p><strong>局部最低</strong>是附近沒有更低；<strong>全域最低</strong>是在整個允許範圍都沒有更低。一般函數可能有好幾個谷底。這個碗形損失只有一個最低位置。</p></div><div class="card"><h3>凸函數的判斷想法</h3><p>在圖上任選兩點，連起來的直線段若始終位於曲線上方或貼著曲線，就稱為凸函數。以 w=10、20 為例，兩端損失都為 100，中間 w=15 的損失是 0。<strong>這只是示例，不是完整證明</strong>；凸的條件要對所有兩點都成立。</p></div></div>
+      <figure class="figure" style="margin-top:16px"><svg viewBox="0 0 850 310" role="img" aria-labelledby="conv-t conv-d"><title id="conv-t">凸函數與非凸函數的谷底比較</title><desc id="conv-d">左圖是向上的碗形，兩端點連線位於曲線上方，中間有全域最低點。右圖有兩個谷底，是非凸示意，可能出現局部與全域最低點不同。</desc><path d="M47 260H390M47 260V45M460 260H810M460 260V45" stroke="#49636a" stroke-width="2"/><path d="M73 90Q214 340 365 90" fill="none" stroke="#087f78" stroke-width="4"/><path d="M73 90H365" stroke="#f97316" stroke-width="3" stroke-dasharray="8 6"/><circle cx="218" cy="260" r="7" fill="#f97316"/><path d="M477 95Q545 300 602 180Q652 82 705 240Q755 300 795 90" fill="none" stroke="#087f78" stroke-width="4"/><g font-size="16" fill="#19313d"><text x="103" y="32">凸：碗形</text><text x="555" y="32">非凸：多個谷底示意</text><text x="120" y="117" fill="#a84200">兩點連線</text><text x="157" y="286">全域最低</text><text x="525" y="286">可能有不同谷底</text></g></svg><figcaption>圖 5｜左圖的橘色線段位於曲線上方；右圖僅示意非凸形狀，並非本章用電損失的公式。</figcaption></figure>
+      <div class="card" style="margin-top:16px"><h3>凸集合：允許走的範圍也要看形狀</h3><p>若 w 被限制在 [0,20]，從其中任選兩個數，它們之間的所有數仍在 [0,20]，所以這是<strong>凸集合</strong>。若允許範圍是 [0,5] ∪ [10,20]，選 4 和 12，兩者中間的 8 不被允許，因此不是凸集合。</p><svg viewBox="0 0 760 150" role="img" aria-labelledby="set-t set-d"><title id="set-t">凸與非凸的可行範圍</title><desc id="set-d">上方連續區間零到二十是凸集合。下方區間零到五與十到二十分開，中間有缺口，所以不是凸集合。</desc><path d="M85 38H690M85 110H690" stroke="#b7c9cb" stroke-width="4"/><path d="M110 38H650" stroke="#087f78" stroke-width="14" stroke-linecap="round"/><path d="M110 110H245M380 110H650" stroke="#f97316" stroke-width="14" stroke-linecap="round"/><g font-size="16" fill="#19313d"><text x="15" y="44">凸</text><text x="15" y="116">非凸</text><text x="273" y="133" fill="#a84200">缺口：8 不可選</text></g></svg><p>一般而言，<strong>凸的目標函數配上凸的可行集合</strong>，比較容易判斷局部最低點就是全域最低點；但實際算法仍需選適當步長並檢查條件。</p></div>
+      <div class="mini orange" style="margin-top:16px"><strong>再用導數核對此例：</strong>L′(w)=8w−120，令它為 0 得 w=15；L″(w)=8&gt;0，表示整條曲線向上彎。這與「唯一碗底」的圖像一致。<strong>只有導數為 0</strong> 本身，不能保證一般函數到達最低點。</div>
+    </section>
+
+    <section class="section" id="reg">
+      <h2>7. 正則化：除了誤差，也限制權重過大</h2>
+      <p>有些模型可以把訓練資料擬合得很好，卻把權重調得很大。正則化的做法是在原本損失 J 後，加上一個權重大小的<strong>懲罰項</strong>；最佳化的目標因此改變。</p>
+      <div class="grid"><div class="card"><h3>L2：平方懲罰</h3><div class="formula">新目標 = J + λ(w₁²+w₂²)</div><p>若權重是 (3,4)，平方和是 9+16=25。λ=0.1 時，懲罰是 <strong>2.5</strong>。大權重的平方增加得更快；這種懲罰通常使權重較平滑地變小。</p></div><div class="card"><h3>L1：絕對值懲罰</h3><div class="formula">新目標 = J + λ(|w₁|+|w₂|)</div><p>同樣權重 (3,4) 的絕對值和是 7。λ=0.1 時，懲罰是 <strong>0.7</strong>。L1 在最佳化中較可能把某些權重推到剛好 0，可作為特徵選擇的線索。</p></div></div>
+      <div class="mini orange" style="margin-top:16px"><strong>別直接比 2.5 與 0.7：</strong>這是兩種不同尺度的懲罰，不能只憑同一 λ 下的數值大小判斷哪個模型較好。λ 控制「降低資料誤差」與「縮小權重」的取捨；λ 太大也可能讓模型學不到資料中的關係。</div>
+      <p>本章只要求讀懂目標式與圖像。L1 的絕對值在 0 有尖角，這個位置不能用一般導數直接求；進階最佳化會使用其他方法處理。線性迴歸的平方損失配上 L1 或 L2 仍屬凸的目標，但加入懲罰會改變原本最好的參數。</p>
+    </section>
+
+    <section class="section" id="ml">
+      <h2>8. 章末連結：機器學習如何使用最佳化</h2>
+      <p>訓練模型，就是選參數讓指定的訓練目標變小。通常先用資料計算預測與損失，再求參數的梯度，按學習率更新，反覆檢查。若目標中有正則化，梯度或更新方法也要對應<strong>整個新目標</strong>。</p>
+      <figure class="figure"><svg viewBox="0 0 880 235" role="img" aria-labelledby="ml-t ml-d"><title id="ml-t">模型訓練中的數學流程</title><desc id="ml-d">從資料與參數得到預測，計算整批損失，求梯度，乘學習率更新參數，再回到預測；另以驗證資料觀察能否在未見資料上維持表現。</desc><defs><marker id="a3" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6" fill="none" stroke="#087f78" stroke-width="2"/></marker></defs><g font-size="17" text-anchor="middle"><rect x="18" y="65" width="174" height="100" rx="14" fill="#e8f5f2" stroke="#087f78"/><text x="105" y="103" fill="#19313d">資料＋參數</text><text x="105" y="135" fill="#a84200">算預測</text><rect x="240" y="65" width="174" height="100" rx="14" fill="#e8f5f2" stroke="#087f78"/><text x="327" y="103" fill="#19313d">訓練損失</text><text x="327" y="135" fill="#a84200">算錯多少</text><rect x="462" y="65" width="174" height="100" rx="14" fill="#fff0df" stroke="#f97316"/><text x="549" y="103" fill="#19313d">梯度</text><text x="549" y="135" fill="#a84200">找局部方向</text><rect x="684" y="65" width="174" height="100" rx="14" fill="#123d47"/><text x="771" y="103" fill="#fff">更新參數</text><text x="771" y="135" fill="#ffc28e">乘學習率</text></g><g stroke="#087f78" stroke-width="3" marker-end="url(#a3)"><path d="M198 115H226M420 115H448M642 115H670"/></g><path d="M770 176V205H106V178" fill="none" stroke="#087f78" stroke-width="2" marker-end="url(#a3)"/><text x="444" y="199" fill="#536875" text-anchor="middle" font-size="15">重複多次，並用驗證資料檢查</text></svg><figcaption>圖 6｜第三章的導數在「梯度」這一步；第四章增加學習率、更新與目標形狀。驗證資料的用途會在第 6 章細學。</figcaption></figure>
+      <div class="grid" style="margin-top:16px"><div class="card"><h3>例：線性迴歸</h3><p>用多筆資料的平均平方誤差訓練權重。對這類凸的目標，若設定與步長合適，沿梯度下降可逐步靠近全域最低值；加入 L1/L2 會讓目標兼顧權重大小。</p></div><div class="card"><h3>例：神經網路</h3><p>也會用梯度更新大量參數，但目標通常不是簡單碗形。訓練損失下降不保證找到全域最低點，也不保證新資料表現好；後者要靠驗證與測試來評估。</p></div></div>
+    </section>
+
+    <section class="section" id="practice">
+      <h2>9. 自我檢核：先作答，再展開解答</h2>
+      <p>建議先拿紙筆算，題 1–5 檢核更新步驟；題 6–9 檢核圖像與觀念。答案藏在下方，可逐題展開。</p>
+      <div class="q"><h3>題 1｜基本：更新一步</h3><p>固定 b=70，L(w)=(2w−30)²、L′(w)=8w−120。從 w=10 出發，學習率 η=0.05。求新 w 與新損失。</p></div>
+      <div class="q"><h3>題 2｜基本：再更新一步</h3><p>承題 1，已到 w=12。請重新算當下導數，再用 η=0.05 更新一次，求新 w 與新損失。</p></div>
+      <div class="q"><h3>題 3｜觀念：學習率過大</h3><p>仍從 w=10、L′(10)=−40 出發，改用 η=0.30。一步後 w 與 L 各是多少？為何導數為負，損失卻增加？</p></div>
+      <div class="q"><h3>題 4｜案例：同時調兩個參數</h3><p>已知 L(w,b)=(2w+b−100)²，在 (w,b)=(10,70) 的梯度是 (−40,−20)。使用 η=0.01，同時求新 w、新 b、新預測與新損失。</p></div>
+      <div class="q"><h3>題 5｜案例：整批與單筆</h3><p>三天資料在 w=10 的單筆導數依序為 0、0、−40。求整批平均導數。若 η=0.03，整批更新後的 w 是多少？SGD 這一步若只抽到第 3 天，又是多少？</p></div>
+      <div class="q"><h3>題 6｜凸性：兩端與中間</h3><p>L(w)=(2w−30)²。計算 w=10、15、20 的損失。10 與 20 的中點是 15；這三個值與「碗形」有何關係？只檢查這三點是否足以證明整個函數凸？</p></div>
+      <div class="q"><h3>題 7｜凸集合</h3><p>允許的 w 若為 [0,20]，它是凸集合嗎？若改為 [0,5] ∪ [10,20] 呢？請各用「兩點之間的數仍被允許嗎」說明。</p></div>
+      <div class="q"><h3>題 8｜正則化</h3><p>權重 (w₁,w₂)=(3,4)、λ=0.1。分別計算 L2 懲罰 λ(w₁²+w₂²) 與 L1 懲罰 λ(|w₁|+|w₂|)。能否因為其中一個數較小，就說該方法一定較好？</p></div>
+      <div class="q"><h3>題 9｜觀念：導數為零與訓練成功</h3><p>「導數為 0 就一定是全域最低點；訓練損失變小就保證新資料預測準確。」這句話有哪兩個問題？</p></div>
+      <div class="answer"><h3>逐步解答</h3>
+        <details><summary>題 1 解答</summary><p>L′(10)=8×10−120=<strong>−40</strong>。新 w=10−0.05×(−40)=<strong>12</strong>；L(12)=(24−30)²=<strong>36 kWh²</strong>，低於起點的 100。</p></details>
+        <details><summary>題 2 解答</summary><p>到新位置必須重算：L′(12)=8×12−120=<strong>−24</strong>。新 w=12−0.05×(−24)=<strong>13.2</strong>；L(13.2)=(26.4−30)²=<strong>12.96 kWh²</strong>。</p></details>
+        <details><summary>題 3 解答</summary><p>新 w=10−0.30×(−40)=<strong>22</strong>；L(22)=(44−30)²=<strong>196 kWh²</strong>，比原本 100 大。−40 只代表在 w=10 附近往右是下坡；走到 22 已越過 w=15 的谷底。</p></details>
+        <details><summary>題 4 解答</summary><p>w 新值=10−0.01×(−40)=<strong>10.4</strong>；b 新值=70−0.01×(−20)=<strong>70.2</strong>。新預測為 2×10.4+70.2=<strong>91 kWh</strong>，新損失為 (91−100)²=<strong>81 kWh²</strong>。</p></details>
+        <details><summary>題 5 解答</summary><p>整批平均導數=(0+0−40)/3=<strong>−40/3</strong>。整批更新 w=10−0.03×(−40/3)=<strong>10.4</strong>。若 SGD 此步只使用第 3 天，導數是 −40，新 w=10−0.03×(−40)=<strong>11.2</strong>。兩者用的資料不同。</p></details>
+        <details><summary>題 6 解答</summary><p>L(10)=(20−30)²=<strong>100</strong>；L(15)=0；L(20)=(40−30)²=<strong>100</strong>。中點的值比兩端連線在中點的高度 100 低，符合碗形直覺。<strong>但三點不足以證明整條曲線凸</strong>；凸的條件要對所有兩點與其間位置成立。本例可由平方函數形狀或 L″=8&gt;0 確認。</p></details>
+        <details><summary>題 7 解答</summary><p><strong>[0,20] 是凸集合：</strong>例如 4 和 12 之間的數都仍在區間內，其他任兩點也一樣。<strong>[0,5] ∪ [10,20] 不是：</strong>4 與 12 被允許，但中間的 8 不被允許，因此不符合「整段都在集合內」。</p></details>
+        <details><summary>題 8 解答</summary><p>L2 懲罰=0.1×(3²+4²)=0.1×25=<strong>2.5</strong>；L1 懲罰=0.1×(3+4)=<strong>0.7</strong>。不能由這兩個數直接判定模型好壞：它們是不同形式、不同尺度的懲罰，還須看原始資料損失與新資料表現。</p></details>
+        <details><summary>題 9 解答</summary><p>第一，導數為 0 只表示當下斜率平坦；例如 F(w)=−w² 在 w=0 的導數為 0，卻是最高點。第二，訓練損失只衡量已用來訓練的資料；要知道新資料是否準確，還要用適當的驗證或測試資料檢查。</p></details>
+      </div>
+      <div class="mini" style="margin-top:18px"><strong>進入第 5 章前：</strong>不看解答完成題 1–5，能解釋「導數、學習率、新損失」各做什麼；並能用自己的話回答題 6–9。若卡住，請告訴我題號與你的想法，我會將實際疑問記在下方。</div>
+    </section>
+
+    <section class="section" id="record"><h2>10. 我的疑問與錯誤紀錄</h2><p>此區只記錄你在第四章學習時實際提出的疑問或練習錯誤。記錄會寫在本機 HTML 中，之後重新開啟仍能回顧；不預填尚未發生的問題。</p><div class="table-wrap record"><table><thead><tr><th>日期與題目</th><th>當時的提問或答案</th><th>卡住的觀念</th><th>修正說明</th><th>複習狀態</th></tr></thead><tbody><!-- 實際互動後在此新增紀錄；不預填 --></tbody></table></div><p class="muted">目前尚無本章疑問或錯誤紀錄。</p></section>
+    <footer class="footer">第 4 章完 · 下一章：機率基礎。本文資料與圖均為教學示例；可離線開啟。</footer>
+  </main>
+</body>
+</html>
